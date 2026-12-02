@@ -1,0 +1,603 @@
+{
+  "schema_version": 2,
+  "target": "ReadabilityFixedKBipartiteReduction",
+  "pinned_commit": "b5ca38f",
+  "spec_commit": "f01b2e3",
+  "sources_sha256": "440f594f5fa0535499685694787a63f62833bfd75c25f63d504f0a27695c7e68",
+  "packet_sha256": "b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b",
+  "first_reading_sha256": "a8a8bef1df1705192bef98aa9183cda5a2990d43ebfa19b1a9139b423fb63e06",
+  "spec_author": {
+    "model": "gemini-4-neon-high",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "a8a8bef1df1705192bef98aa9183cda5a2990d43ebfa19b1a9139b423fb63e06"
+    }
+  ],
+  "scope": {
+    "ceiling": "P4-rule characterization of fixed-k bipartite readability r(G) <= k on forests and at girth >= 6k+6 (and >= 4k+6); forcing-tree reduction G -> G + B_{K,3} from k = 3 to every fixed K >= 4; digraph embedding r(D_G) = r(G) + 1; gap-one preservation; degree bound 2^(Delta - 1); and the unconditional reduction cores and finite-alphabet certificate characterizations behind Corollaries C1 and D1. The conditional NP-completeness corollaries themselves are not in Lean.",
+    "covered": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C20",
+      "C21",
+      "C22"
+    ],
+    "not_covered": [
+      "C19 (graded different; outside_lean_class external_literature_not_in_mathlib: the READ<=k yes/no-problem framing and input-size convention |V| + |E| need complexity-theory infrastructure absent from Mathlib; the certificate lemma c1_np_certificate is proved but does not count as Lean coverage of the quote)",
+      "C23 Corollary C1 NP-completeness, conditional on readability-three Theorem 2 ((H3) and complexity classes outside Mathlib)",
+      "C24 Corollary D1 NP-completeness, conditional on readability-three Theorem 2 ((H3) and complexity classes outside Mathlib)",
+      "(H3) itself, digraph readability at k = 3, k given in binary, fixed finite alphabets, sharpness of 6k+6 / 4k+6"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": false,
+      "informal_statement": "r(G) = 0 iff E is empty.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.readability_eq_zero_iff",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.readability_eq_zero_iff_equiv",
+      "lean_statement_sha256": "14bccfce920023d3ab6da255fa5a5a9fd44d9116109933de573df14f9e4ed482",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.readability_eq_zero_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Finite bipartite G: readability = 0 iff no edges. sInf junk unreachable (finite graphs always admit a labeling). Exact."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "**Lemma 1 (padding).** An overlap labeling with all strings of length <= L (empty strings allowed) yields one with all strings of length exactly L and the same weighting.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemma1_padding",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemma1_padding",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma1_padding_equiv",
+      "lean_statement_sha256": "9e4f63f59511569e2cfc2e57bcb462fdd3830c51bdea842032fff461cc8bdb59",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemma1_padding_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Labels of length <= L give an exact-length-L overlap labeling with ov unchanged on every V_s x V_p pair, which contains \"the same weighting\". Exact."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "**Lemma 2 (necessity; Lemma 3.1 of arXiv:1504.04616).** The weighting of an overlap labeling satisfies PR.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemma2_necessity",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemma2_necessity",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma2_necessity_equiv",
+      "lean_statement_sha256": "c63e2f48826bf6ef25a8260e15a9cabc077564cb8f1e9ce59effb815d5e1b50a",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemma2_necessity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "labelingWeight of any overlap labeling satisfies the induced-P4 rule. Exact."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "**Lemma 3 (forests).** On a bipartite forest with a PR weighting, the construction of arXiv:1504.04616 Section 3.1 gives an overlap labeling whose weighting is w (re-proof of the tree case of their Lemma 3.3).",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemma3_forests",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemma3_forests",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma3_forests_equiv",
+      "lean_statement_sha256": "c074fb9f4f5ac2762b4356889dea1beba979faf18d61e597d04857ecfe58efd6",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemma3_forests_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Acyclic bipartite G, weighting >= 1 with PR, every admissible non-decreasing order: buildLabeling has ov = w on edges and 0 on non-edges, i.e. an overlap labeling with weighting w. Section 3.1 construction rendered faithfully (new V_s label ends with its old label, new V_p label starts with its old label, fresh edge-tagged filler). Exact."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "**Lemma 4 (locality).** For a C4-free bipartite graph with a PR weighting into [k]: the final label at x depends only on the set D(x) of last edges of descending walks from x; a symbol (e, i) occurs in l(x) only if e is in D(x); every descending walk has at most k + 1 edges.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemma4_locality",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemma4_locality",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma4_locality_equiv",
+      "lean_statement_sha256": "017c6404231220fd94d238f5843295fda873f5a0d9a906aacb2052e4e12fa781",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemma4_locality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "C4-free bipartite, PR into [k]: (a) any subgraph H containing D(x) with the restricted order gives the same label at x; (b) symbols (e,i) in l(x) have e in D(x); (c) descending walks have <= k+1 edges. Faithful formalization of all three parts. Exact."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "**Theorem A (characterization).** Let k >= 1 and let G be bipartite and either a forest or of girth >= 6k + 6. Then r(G) <= k iff E has a weighting into [k] that satisfies PR. Moreover every PR weighting into [k] of such a G is the weighting of an overlap labeling with all strings of length k.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.theoremA",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.theoremA",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremA_equiv",
+      "lean_statement_sha256": "00978ea325dbf64451769720d2e71aa38fb8e4bf00e74d04cc472a9048e35bef",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.theoremA_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "k >= 1, (6k+6 : N) <= egirth (egirth = top iff acyclic, so exactly \"forest or girth >= 6k+6\"): ReadLe k iff HasPRWeighting k, and every PR weighting into [k] is realised by an exact-length-k overlap labeling with ov = w on edges. Exact."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "**Proposition A' (smaller girth).** Theorem A holds with girth >= 4k + 6 in place of 6k + 6.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.propA_prime",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.propositionA'",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.propA_prime_equiv",
+      "lean_statement_sha256": "e1716d19276a3870f901436a0254c9adc1cacb0c564456b04b74fdfb6a0642b0",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.propA_prime_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Same as Theorem A with 4k+6. Exact."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "if T_i (i >= 1) is rooted at v and K - t0 < i, not all i child edges of v in the copy weigh > t0;",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemmaE",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemmaE",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaE_equiv",
+      "lean_statement_sha256": "041ce54cbbb405b0f0d9caeb8561602dfc6fdc7944c9b7e42fb5a71766a6e0d8",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemmaE_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Integer t0 with (K:Z) - t0 < i avoids Nat truncation and contains the natural-number reading; \"not all i child edges of v in the copy weigh > t0\" stated over exactly the i children of the root. Subgraph (not necessarily induced) copy is the natural reading of \"a copy of T_i\". Exact."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "if c is joined to the root of a copy of T_j (j >= 1) and another edge at c has the same weight m as that edge, then m <= K - j.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.corollaryE1",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryE1",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.corollaryE1_equiv",
+      "lean_statement_sha256": "c7aa9ceac34f8fabf04eb4a1eb4de052521b361b13e3612e9293e25a9a6f7459",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.corollaryE1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "c joined to the root y of a T_j copy (j >= 1) whose tree edges avoid cy, c ~ c', c' != y, w(cc') = w(cy) = m: m + j <= K, equivalent to m <= K - j because m >= 1. The avoid-cy hypothesis is the minimal formal form of \"joined to the root of a copy\". Exact."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "**Lemma G (forcing).** In a C4-free bipartite G' containing B_{K,k} attached at x, every PR weighting into [K] has w(z_{s-1} y_s) = w(f_s) = s for s < t, and K - k <= w(f_t) < w(e) <= K with pred_{z_t}(e) = w(f_t).",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemmaG",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemmaG",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaG_of_spec",
+      "lean_statement_sha256": "338061eb35ace8825becb3814d036311d2f30e52cbb7f3fb4c9f61410729d11a",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemmaG_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean asserts w(z_{s-1} y_s) = w(f_s) for all 1 <= s <= t, w(f_s) = s for s < t, and K-k <= w(f_t) < w(e) <= K with pred_{z_t}(e) = w(f_t). The quoted text states the leaf equality only for s < t, so the Lean is a strict strengthening (extra s = t conjunct, proved); it implies every clause of the quote and omits none. Exact (strengthening, not weakening). Bridge is one-way Spec -> Blind for this reason."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "**Lemma C (canonical weighting).** A PR weighting of a C4-free bipartite G into [k] extends by the canonical blocker weighting to a PR weighting of G' into [K].",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemmaC",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemmaC",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaC_equiv",
+      "lean_statement_sha256": "3fe75c3c40dcfccc0293e7b8932c38ed8d5acc38e96ed35e73f0c954092009c2",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemmaC_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For K > k >= 1, the explicit canonical weighting (theorem.md names but does not spell out the canonical weighting; the Spec commits to one) is into [K], satisfies PR on G + B_{K,k}, and restricts to wG on host edges. Exact."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "**Theorem B (weighting transfer).** Let K > k >= 1, let G be bipartite with no 4-cycle, and let K >= 2k - 1 or (K, k) = (4, 3). Then G has a PR weighting into [k] iff G' = G + B_{K,k} has a PR weighting into [K].",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.theoremB",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.theoremB",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremB_equiv",
+      "lean_statement_sha256": "b5742d9c3ce703f6e007317bd9056aa5886a4ab6b7a22a9b6e7de228768d9067",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.theoremB_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "K > k >= 1, bipartite, C4-free, 2k <= K + 1 (= K >= 2k - 1 without subtraction) or (K,k) = (4,3): HasPRWeighting G k iff HasPRWeighting (G + B_{K,k}) K. Exact."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "informal_statement": "**Lemma P (properties of G').** Let G be bipartite with V(G) nonempty, let K > k >= 1 and G' = G + B_{K,k}. Then G' is bipartite; G' is connected iff G is; girth(G') = girth(G); Delta(G') = max(Delta(G) + 1, K + 1); |V(G')| = |V(G)| (1 + |B_{K,k}|), with |B_{K,k}| = 1 + sum_{s=1..t} ((K - s) |T_{K-s+1}| + 2); and G' is twin-free whether or not G is.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemmaP",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaP_equiv",
+      "lean_statement_sha256": "6d528296a7f4bcc9d6f459f60d46506233b38274f9c00762f89b8d9a8f5d0b71",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemmaP_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "[Nonempty V] (F2), K > k >= 1: bipartition extending side exists; connected iff; egirth equal (covers forests); maxDeg = max(maxDeg+1, K+1); |V(G')| = |V|(1+|B|); |B| equals the closed form; strongly twin-free unconditionally. Exact."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": true,
+      "informal_statement": "**Theorem C (reduction from 3 to every K >= 4).** Let K >= 4 and let G be bipartite of girth >= 6K + 6, or a forest. Then r(G) <= 3 iff r(G + B_{K,3}) <= K.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.theoremC",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.theoremC",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremC_equiv",
+      "lean_statement_sha256": "7f07a99ae1db195ac17dd649d27567ef52691cd4b0c34e7f26f24034373729c7",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.theoremC_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "K >= 4, forest or girth >= 6K+6: an extending bipartition exists and for every extending s' (unique), ReadLe G 3 iff ReadLe G' s' K. Exact."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "**Lemma D (digraph embedding).** If G is bipartite with E nonempty, then r(D_G) = r(G) + 1.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.lemmaD",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.lemmaD",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaD_equiv",
+      "lean_statement_sha256": "ce694fa24d22ded79007287575593b754e27eeac67bde39e82469eaab136931a",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.lemmaD_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Bipartite with an edge (F2): digraphReadability D_G = readability G + 1; junk 0 cannot satisfy the stated equality. Exact."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "**Proposition 6.1 (the reduction keeps the gap at one).** Let K >= 4 and let G be bipartite with V(G) nonempty and girth >= 6K + 12, G' = G + B_{K,3}. Then r(G') >= K; r(G') = K iff r(G) <= 3; and r(G') = K + 1 if r(G) = 4.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.prop6_1",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.proposition6_1",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.prop6_1_equiv",
+      "lean_statement_sha256": "5b5d73346d0e28f64bef0f701a2ea06b32c607d21af03902493607470b5c6d68",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.prop6_1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "[Nonempty V], K >= 4, egirth >= 6K+12 (forests included, as \"girth infinite for a forest\"): K <= r(G'), r(G') = K iff r(G) <= 3, r(G) = 4 -> r(G') = K+1, for every extending s'. Exact."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "**Section 8 item 4 (degree bound).** If Delta(G) >= 1 and G is a forest or has girth >= 6 * 2^(Delta - 1) + 6, then r(G) <= 2^(Delta - 1).",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.sec8_degree_bound_equiv",
+      "lean_statement_sha256": "6dc43f0223cc1b30a74375351dd7d458a59e83b599f17c7b57b3211b41b69c3f",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.sec8_degree_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "1 <= maxDeg (F2) guards maxDeg - 1; forest or girth >= 6*2^(D-1)+6 gives ReadLe G 2^(D-1). Exact."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "connected twin-free bipartite graphs with girth >= g and Delta <= K + 1",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_reduction_core_equiv",
+      "lean_statement_sha256": "07a52c987a7db4726f916ab92c8ffd9db8dc85154fecd64db3224db3e14711b1",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.c1_reduction_core_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Quote is the target class of Corollary C1 (a noun-phrase fragment). Lean: from G connected, twin-free, bipartite, girth >= max(g, 6K+6), Delta <= 4, the image G + B_{K,3} is bipartite (extending), connected, twin-free, girth >= g, Delta <= K+1, of size |V|(1+|B_{K,3}|), and r(G) <= 3 iff r(G') <= K. Every property in the quoted class is asserted; the quote says nothing the Lean omits. Exact as a formalization of the quoted class membership plus answer preservation; Corollary C1 itself (NP-completeness, conditional on (H3)) is C23 and is not in Lean."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "READ<=k is the decision problem \"given G, is r(G) <= k?\"; the input size is |V| + |E|.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.c1_np_certificate",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_certificate",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_np_certificate_equiv",
+      "lean_statement_sha256": "486f487d26702b51edc7ba54e043bed02c651d9070eefbf307c9f33449291546",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.c1_np_certificate_nonvacuous",
+      "fidelity": "different",
+      "counts_as_lean": false,
+      "notes": "Pinned quote (Turn 4 restoration; the Turn 3 re-anchor was withdrawn with the in-place edit of sources/theorem.md). The quote defines READ<=k and fixes the input size |V| + |E|. c1_np_certificate proves a different, related proposition: ReadLe G side K iff an exact-length-K overlap labeling over the alphabet Fin (K * |V|) exists (alphabet-compression certificate). The yes/no predicate r(G) <= K is ReadLe, but the input-size measure and the yes/no-problem framing are not expressed, and the certificate content is not in the quoted sentence. Graded different, non-blocking: the Lean statement is true, correctly stated, bridged and kernel-checked, and is a supporting lemma for C23. outside_lean_class external_literature_not_in_mathlib is accurate in the sense the classifier uses: the missing part is complexity-theory infrastructure from the standard literature that Mathlib lacks, not a reducible original lemma.",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The unformalized part of the quoted sentence is complexity-theoretic: READ<=k as a yes/no problem over an input encoding of size |V| + |E|, and the NP-membership claim it serves (a certificate checkable in polynomial time). Mathlib v4.35.0 has no complexity classes P or NP, no notion of a yes/no problem with an input-size measure, and no polynomial-time many-one reductions; Turing.TM2ComputableInPolyTime.comp is an open proof_wanted. This is standard complexity-theory literature absent from Mathlib, the same barrier as C23/C24. The mathematical core, that r(G) <= K iff an exact-length-K overlap labeling over Fin (K * |V|) exists, is proved unconditionally in Lean as c1_np_certificate."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "digraphs D_G with G connected, twin-free, bipartite, of girth >= g (any fixed g) and Delta(G) <= k.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_four",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_four",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_four_equiv",
+      "lean_statement_sha256": "a0cdb984e0e49d5bb68583be0edcea333f9c9bc6d69a67a3328b32b20e81f76d",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Quote is the instance class of Corollary D1. At k = 4 with g' = max(g, 8) (record-notes item 2): G connected, twin-free, bipartite, girth >= max(g,8), Delta <= 4 gives girth >= g, Delta <= 4, and r(G) <= 3 iff r(D_G) <= 4, with E empty allowed (F2). Every property of the quoted class holds for the instance D_G. Exact (fragment anchor; NP-completeness is C24)."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "G connected, twin-free, bipartite, of girth >= g (any fixed g) and Delta(G) <= k.",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_ge_five_equiv",
+      "lean_statement_sha256": "05dfd85f44688543cf60d20eaff7df830b048bf45f4cd85f6e08011c9f58d403",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_ge_five_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Quote (a substring of C20's quote) is the class with k = K + 1 >= 5: G' = G + B_{K,3} connected, twin-free, bipartite (extending), girth >= g, Delta(G') <= K+1, size |V|(1+|B|), and r(G) <= 3 iff r(D_{G'}) <= K+1. Exact (fragment anchor; NP-completeness is C24)."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "An overlap labeling of a digraph D = (V, A) assigns strings of one common length L so that for all ordered pairs (x, y), x = y included: (x, y) in A iff 0 < ov(l(x), l(y)) < L. It is injective if the strings are distinct, and r(D) is the least L admitting an injective overlap labeling (arXiv:1504.04616 Section 2).",
+      "lean_theorem": "ReadabilityFixedKBipartiteReduction.d1_np_certificate",
+      "blind_theorem": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_certificate",
+      "equiv_bridge": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_np_certificate_equiv",
+      "lean_statement_sha256": "4032e2a38fefc6c2f5112d8101fd6d6c7aa131603bb8c356b9f0df96a22434fe",
+      "nonvacuous_witness": "ReadabilityFixedKBipartiteReduction.Sanity.d1_np_certificate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Quote is the digraph overlap-labeling definition. Lean: DReadLe A k iff some L <= k admits an injective, common-length-L labeling over Fin (L * |W|) with A x y iff 0 < ov < L for all ordered pairs including loops. Every clause of the quoted definition (common length, all ordered pairs with x = y, proper overlap 0 < ov < L, injective, r(D) <= k as some admissible L <= k) is restated; the finite-alphabet bound is extra. Exact (definition anchor)."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "**Corollary C1 (conditional on readability-three Theorem 2).** Assuming (H3), for every fixed K >= 4 and every fixed g, READ<=K restricted to connected twin-free bipartite graphs with girth >= g and Delta <= K + 1 is NP-complete.",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "External hypothesis (H3) (readability-three Theorem 2: READ<=3 NP-complete on connected twin-free bipartite graphs of girth >= g and Delta <= 4 for every fixed g >= 8), used as a black box and kept conditional in every statement; plus the complexity-class wrapper: Mathlib v4.35.0 defines no complexity classes P or NP and no polynomial-time many-one reductions, and Turing.TM2ComputableInPolyTime.comp is an open proof_wanted, so \"NP-complete\", polynomial-time computability of G -> G + B_{K,3}, and polynomial-time certificate checking cannot be stated in Mathlib. The unconditional graph-theoretic core is in Lean as c1_reduction_core and c1_np_certificate.",
+      "notes": "Conditional NP-completeness corollary; stays outside Lean. Barrier is concrete and irreducible today: an external hypothesis from another result plus absent Mathlib complexity-theory infrastructure. Every restatement must keep the words \"conditional on readability-three Theorem 2\"."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "informal_statement": "**Corollary D1 (conditional on readability-three Theorem 2).** Assuming (H3), for every fixed k >= 4 the problem \"given a digraph D, is r(D) <= k?\" is NP-complete, already for digraphs D_G with G connected, twin-free, bipartite, of girth >= g (any fixed g) and Delta(G) <= k.",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "External hypothesis (H3) (readability-three Theorem 2), used as a black box and kept conditional; at k = 4 it is applied at girth g' = max(g, 8) (record-notes item 2). Complexity-class wrapper: Mathlib v4.35.0 defines no P/NP and no polynomial-time many-one reductions, and Turing.TM2ComputableInPolyTime.comp is an open proof_wanted, so \"NP-complete\" and polynomial-time computability of G -> D_G and G -> D_{G + B_{K,3}} cannot be stated. The unconditional core is in Lean as d1_reduction_core_four, d1_reduction_core_ge_five and d1_np_certificate.",
+      "notes": "Conditional NP-completeness corollary; stays outside Lean. Barrier is concrete and irreducible today: an external hypothesis from another result plus absent Mathlib complexity-theory infrastructure. Every restatement must keep the words \"conditional on readability-three Theorem 2\"."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReduction.digraphReadability",
+      "justification": "Spec.lean: sInf; SpecEquivHelpers proves every finite digraph admits an injective overlap labeling, so junk 0 is unreachable; lemmaD concludes r(D_G) = r(G) + 1 >= 1 in any case.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReduction.predAt",
+      "justification": "Spec.lean: Finset.sup over an empty filter is 0, which is exactly the source convention \"or 0 if there is none\" (and Section 8 \"read pred = 0 as the empty case\").",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReduction.readability",
+      "justification": "Spec.lean: sInf on the set of admissible exact lengths; for finite V the set is nonempty (Overlap.lean proves every finite bipartite graph has an exact-length labeling), so the junk value 0 is unreachable in every theorem (all carry [Fintype V]); matches \"least L\".",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.blockerSize",
+      "justification": "SpecBlind.lean: Nat.card of BV K k; BV is finite (IsTVert bounds code lists to length <= K - s + 1), so Nat.card is the true count; bridged to Spec blockerSize by blockerSize_eq_blind.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core",
+      "justification": "SpecBlind.lean: Nat.card of a finite type V x Option (BV K 3): true cardinality; bridged by attachBlockersEquiv.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ",
+      "justification": "SpecBlind.lean: Nat.card of a finite type: true cardinality; bridged by attachBlockersEquiv.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.digraphReadability",
+      "justification": "SpecBlind.lean: sInf; every finite digraph admits an injective overlap labeling (proved in SpecEquivHelpers), so junk 0 is unreachable; needed for the corollaryD1_certificate bridge and holds.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
+      "justification": "SpecBlind.lean: Nat.card of finite types: true cardinality.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.maxDeg",
+      "justification": "SpecBlind.lean: iSup over a finite vertex type of ncard of finite neighbour sets; 0 for empty V, matching Spec maxDeg (bridged by maxDeg_eq_blind).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.ov",
+      "justification": "SpecBlind.lean: sInf of overlap lengths; sInf of empty = 0 is exactly the source convention \"or 0 if there is none\"; bridged to Spec ov by ov_eq_blind.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.predW",
+      "justification": "SpecBlind.lean: sSup of a set bounded by w(e); empty set gives 0, the source convention; bridged to Spec predAt by predAt_eq_blind.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.readability",
+      "justification": "SpecBlind.lean: sInf; nonempty for finite graphs, so junk unreachable; bridged by readability_eq_blind.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.sideExt",
+      "justification": "SpecBlind.lean: Parity of blocker depth (% 2) assigns the bipartition side; correct (distances from the host computed by bDepth), and shown to agree with the Spec extension (attachBip_eq_sideExt).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.BlockerVert",
+      "justification": "Spec.lean: K - k, K - (s+1), K - s with s < K - k: every theorem instantiating it has k < K (or k = 3, K >= 4), so all subtractions are exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerEdgeWeight",
+      "justification": "Spec.lean: K - k and K - s under s < K - k, k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerParent",
+      "justification": "Spec.lean: K - k + 1 and K - s under k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerSize",
+      "justification": "Spec.lean: range (K - k), K - (s+1), K - s with s < K - k: exact, and equal to the source formula after the reindex s -> s+1 (Sanity: |B_{4,3}| = 198 = card BlockerVert 4 3).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
+      "justification": "Spec.lean: Only through BlockerVert K 3 with K >= 4, so K - 3 >= 1: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.canonicalPairWeight",
+      "justification": "Spec.lean: Only through BlockerVert / blockerParent / blockerEdgeWeight types under k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
+      "justification": "Spec.lean: Only through BlockerVert K 3 with K >= 4: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaE",
+      "justification": "Spec.lean: Static false positive: the subtraction (K : Z) - t0 is integer subtraction (kernel reports no Nat sub), chosen precisely to avoid truncation; no effect.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaG",
+      "justification": "Spec.lean: Fin (K - k) and K - k <= w(f_t) under hypothesis k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaP",
+      "justification": "Spec.lean: BlockerVert K k under hypothesis k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
+      "justification": "Spec.lean: maxDeg G - 1 guarded by hypothesis 1 <= maxDeg G (F2): exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReduction.stepLabel",
+      "justification": "Spec.lean: Filler length w(e) - (|a| + |b|) is the source construction's own count; truncation can only shorten filler, and lemma3_forests proves ov = w for the resulting labeling, so no theorem is weakened or made vacuous.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.BValid",
+      "justification": "SpecBlind.lean: K - k bounds spine/leaf indices; all uses have k < K (or k = 3, K >= 4).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.IsTVert",
+      "justification": "SpecBlind.lean: c < i - j uses truncation deliberately: for j >= i no child index is valid, which bounds the depth of T_i; isomorphism with Spec exhaustion trees proved (exhTreeIso).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.OverlapsBy",
+      "justification": "SpecBlind.lean: x.drop (x.length - i) with i <= x.length guarded in the same conjunction: exact suffix of length i.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.bDepth",
+      "justification": "SpecBlind.lean: K - k - s with s <= K - k for valid codes: exact distances from the host.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.bRel",
+      "justification": "SpecBlind.lean: s - 1 with 1 <= s guarded; K - k and K - s under k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryE1",
+      "justification": "SpecBlind.lean: m <= K - j with m = w(cy) >= 1 is equivalent to m + j <= K (no truncation effect); bridge uses exactly this.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.farW",
+      "justification": "SpecBlind.lean: K - k under k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaE",
+      "justification": "SpecBlind.lean: K - t0 < i with t0 : N: truncation when t0 >= K gives 0 < i, where the claim is trivially true (weights <= K <= t0), matching the integer reading; bridge proves equivalence with the Spec integer form.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaG",
+      "justification": "SpecBlind.lean: s < K - k and K - k - 1 under k < K: exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
+      "justification": "SpecBlind.lean: Icc 1 (K - k), K - s with s <= K - k < K: exact closed form.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.processEdge",
+      "justification": "SpecBlind.lean: w - |a| - |b| = w - (|a| + |b|) in N, identical to Spec stepLabel; same justification.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound",
+      "justification": "SpecBlind.lean: maxDeg G - 1 guarded by 1 <= maxDeg G.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityFixedKBipartiteReductionBlind.theoremB",
+      "justification": "SpecBlind.lean: 2 * k - 1 with k >= 1 is exact, so 2k - 1 <= K is the source condition K >= 2k - 1.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "ReadabilityFixedKBipartiteReduction/backtranslation.json",
+    "sha256": "c4c4584ff87a0d4e6a6b99dbd689513b7597d7cecae2c049bddbea107a2cfb7f",
+    "packet_sha256": "b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b",
+    "model": "claude-opus-5-5",
+    "family": "anthropic",
+    "agreement": "pass"
+  }
+}

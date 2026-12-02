@@ -1,0 +1,446 @@
+'ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma1_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma2_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma3_forests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma4_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.propA_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.corollaryE1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.prop6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.sec8_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c1_reduction_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c1_np_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_reduction_core_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_np_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blk21_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blk21_parent_ne_symm' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_depth' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_bip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_c4Free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.c1_np_certificate_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.c1_reduction_core_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.c4Free_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.c4Free_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.c4Free_of_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.corollaryE1_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.d1_np_certificate_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_four_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_ge_five_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_eq_zero_of_parent_none' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_neg' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_depth' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_neg' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.intoK_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.intoK_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isBip_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isBip_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isDescending_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isDescending_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_aff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_bip_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_digraphReadability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_digraph_labeling_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_dreadLe_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_exact_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_labeling_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_maxDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_one' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_not_dreadLe_one' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_not_exact_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_not_readLe_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_readLe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_readability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.k2_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemma1_padding_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemma2_necessity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemma3_forests_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemma4_locality_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemmaC_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemmaD_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemmaE_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemmaG_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.lemmaP_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_c6_pr_weighting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_colour_index_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_digraph_no_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_empty_host_lemmaP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_empty_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_pad_wrong_side' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_pad_wrong_side' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_pred_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_reused_symbols' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_sizes_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_strict_pr_not_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_truncate_65' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.mutant_walk_bound_k_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.ov_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.ov_neg' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.ov_self_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.ov_zero_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_whole_aff' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_112_into2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_112_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_121_satisfiesPR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_232_not_satisfiesPR' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.p4_lab_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_aff' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.predAt_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.predAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.prop6_1_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.propA_prime_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.readLe_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.readLe_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.readability_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.readability_eq_zero_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.readability_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.sec8_degree_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_aff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_neg' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.Sanity.theoremA_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.theoremB_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.theoremC_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.twinFree_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.twinFree_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_one_hub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_two_partner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_into2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_parent_edge' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_connected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_egirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_extendsBip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_maxDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_reachable_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.attachBlockers_vert_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.blockerEdgeWeightTop_eq' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.blockerParent_depth_succ' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.blockerParent_ne_self' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.blockerParent_ne_symm' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.blockerVert_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.bm_insert_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.buildLabeling_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.buildLabeling_prefix_invariants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c1_np_certificate_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c1_reduction_core_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c4Free_bip_path_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c4Free_of_egirth_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.c4Free_of_isAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.canonicalBlockerWeightTop_eq_canonical' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.canonicalBlockerWeightTop_parent' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.corollaryE1_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_np_certificate_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_reduction_core_four_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.dReadLe_iff_digraphReadability_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descGraph_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descGraph_isAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descGraph_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descGraph_sup_isAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descGraph_walk_to_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descending_edges_in_descGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.descending_walk_length_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.edgeBefore_ne' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.edgeBefore_of_lt_index' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.edgeBefore_weight_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.edgeListGraph_adj_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.edgeListGraph_eq_of_edgeOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.edgeListGraph_le_of_edgeOrder' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.eq_reverse_take_reverse_of_suffix' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.eq_take_of_prefix' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth_eq_zero_of_parent_none' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth_le' does not depend on any axioms
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth_parent_succ' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth_pos_of_parent_some' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeGraph_child_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeGraph_lift_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeParent_child' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeParent_root' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.exhaustionTreeVert_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exhaustionTree_children_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exhaustionTree_no_two_leaf_children' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_edgeOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_hasExactLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_mem_of_overlapsBy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_of_predAt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_overlapLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.exists_sym2_nat_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.hasAttachedBlocker_attachBlockers' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.hasDigraphLabeling_succ_of_hasExactLabeling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.hasExactLabeling_pred_of_hasDigraphLabeling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.isBip_ne_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.isDescending_take' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.labelingWeight_eq_ov' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.labelingWeight_eq_ov_symm' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.le_predAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma1_padding_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma2_necessity_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma3_forests_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemma4_locality_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaC_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaC_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaD_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaE_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaG_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.lemmaP_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.length_reverse_take_reverse' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.lt_succ_maxLabelSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.not_reachable_of_isAcyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_append_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_eq_zero_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_le_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_le_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_self_of_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.ov_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.overlapsBy_append_fresh' depends on axioms: [propext, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.overlapsBy_iff_take' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.overlapsBy_map_injective' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.pr_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.pr_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.predAt_eq_zero_of_forall_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.predAt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.predAt_sum_le_of_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.prop6_1_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.propA_prime_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.readLe_iff_readability_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.satisfiesPR_apply_c4Free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityFixedKBipartiteReduction.satisfiesPR_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.satisfiesPR_of_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.sec8_degree_bound_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.sublist_eq_filter_of_nodup' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.suffix_reverse_take_reverse' depends on axioms: [propext]
+'ReadabilityFixedKBipartiteReduction.theoremA_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.theoremB_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityFixedKBipartiteReduction.theoremC_aux' depends on axioms: [propext, Classical.choice, Quot.sound]

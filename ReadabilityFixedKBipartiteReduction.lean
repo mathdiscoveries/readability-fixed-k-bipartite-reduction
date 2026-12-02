@@ -1,0 +1,21 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import ReadabilityFixedKBipartiteReduction.Basic
+public import ReadabilityFixedKBipartiteReduction.Defs
+public import ReadabilityFixedKBipartiteReduction.Overlap
+public import ReadabilityFixedKBipartiteReduction.Forest
+public import ReadabilityFixedKBipartiteReduction.Locality
+public import ReadabilityFixedKBipartiteReduction.TheoremA
+public import ReadabilityFixedKBipartiteReduction.Exhaustion
+public import ReadabilityFixedKBipartiteReduction.Blocker
+public import ReadabilityFixedKBipartiteReduction.LemmaP
+public import ReadabilityFixedKBipartiteReduction.TheoremC
+public import ReadabilityFixedKBipartiteReduction.Digraph
+public import ReadabilityFixedKBipartiteReduction.Corollaries
+public import ReadabilityFixedKBipartiteReduction.Main
+public import ReadabilityFixedKBipartiteReduction.Sanity

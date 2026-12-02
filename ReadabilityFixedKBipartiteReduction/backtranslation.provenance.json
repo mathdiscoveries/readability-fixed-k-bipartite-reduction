@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "harness": "claude",
+  "role": "lean-backtranslator",
+  "session_id": "4f543629-840e-4084-bb30-d1597d11ab4b",
+  "exit": 0,
+  "locked": true,
+  "brief_sha256": "3dd8449bfba9b9d248ac55b11bbcf90e7a76afaaaaa94b41f3914a697e63a764",
+  "fidelity_packet_file_sha256": "f14c9580ddec1feb6b87e33c2d62608b270c382864e6663c634ef5ae581f1d1a",
+  "packet_sha256": "b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b",
+  "backtranslation_json_sha256": "c4c4584ff87a0d4e6a6b99dbd689513b7597d7cecae2c049bddbea107a2cfb7f",
+  "seat_log_sha256": "d3798f4f0b9e1eeec74797c1b6693b744d88b02afda2b4130ea2cfa99948f02f",
+  "proxy_denied": {
+    "barred": 0,
+    "not_allowed": 10
+  },
+  "follow_up_messages_to_seat": 0,
+  "coordinator_edits": 1,
+  "coordinator_edit_note": "Filled canonical packet_sha256 b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b (replacing FILLED-BY-RUNNER placeholder as instructed).",
+  "spec_author_family": "google",
+  "spec_lean_sha256": "ae2d3c2d4aec864d9f24b57769b5bec049031227d92fd77211ffbcdf20426c24",
+  "note": "Direct native Claude OAuth (claude:claude-opus-5-5, effort high, -K off -A -L). Seat read only fidelity-packet.json."
+}

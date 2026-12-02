@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5-high",
+  "family": "anthropic",
+  "harness": "agy",
+  "role": "lean-spec-blind",
+  "session_id": "e616bd41-043b-4756-9c84-f269bcf4e412",
+  "exit": 0,
+  "locked": true,
+  "brief_sha256": "269987d643fd299bc45fa50f3d8b4baf6d17a65be1ca53649f0d55f5943f86bb",
+  "theorem_md_sha256": "5de850081b8db71406f9fb89ec9ae8ccac163a05d9546a9d8660a02924376fe8",
+  "definitions_md_sha256": "fd6f1e2c4096ea8eeed95ad2f66f09f15f1766f7497907a1d1d5556ddd1b4f81",
+  "specblind_lean_sha256": "37d920e08ddb84ee9dfeaf494a7345c204303977418dbf9f0716ff365d20a47a",
+  "notes_md_sha256": "0b2be78ea050d1293c1a9304f0d82402afc0c1cfc40e775d1d08f6b773cb2307",
+  "seat_log_sha256": "a025b6e6ad94823e86eec6c5f37e15a97801178d22b4708e5e211e9a37ac4360",
+  "proxy_denied": {
+    "barred": 0,
+    "not_allowed": 377
+  },
+  "follow_up_messages_to_seat": 0,
+  "coordinator_edits": 0,
+  "spec_author_family": "google",
+  "spec_lean_sha256": "ae2d3c2d4aec864d9f24b57769b5bec049031227d92fd77211ffbcdf20426c24",
+  "note": "Hosted Anthropic (agy:claude-opus-5-5-high) on rotated account e9099f. Seat never saw Spec.lean."
+}

@@ -1,0 +1,45 @@
+{
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "harness": "claude",
+ "role": "lean-auditor-blind",
+ "session_id": "4a077d43-692d-478c-8ec0-d5de04d30235",
+ "exit": 0,
+ "turn1_locked": true,
+ "turn2_resumed_unlocked": true,
+ "turn2_scope": "Updated pinned_commit to a052e5b7943c2c2af0627aacd865c17474201876 and set is_main=false on supporting corollary lemmas C18-C22 per Turn 1 recommendation; zero .lean edits.",
+ "first_reading_sha256": "a8a8bef1df1705192bef98aa9183cda5a2990d43ebfa19b1a9139b423fb63e06",
+ "fidelity_json_sha256": "b05556424a9093964f05c487e8f9bd121865fbfbcb5149936bd21aceef0755f5",
+ "audit_md_sha256": "b12b55fc5d242dff23aa049802b9dffb0b51f3dad791d08472be5f7eabe8189e",
+ "sources_sha256": "440f594f5fa0535499685694787a63f62833bfd75c25f63d504f0a27695c7e68",
+ "packet_sha256": "b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b",
+ "spec_author_family": "google",
+ "spec_lean_sha256": "ae2d3c2d4aec864d9f24b57769b5bec049031227d92fd77211ffbcdf20426c24",
+ "proxy_denied_turn1": {
+  "barred": 0,
+  "not_allowed": 19
+ },
+ "coordinator_edits": 0,
+ "later_turns": [
+  {
+   "turn": 6,
+   "kind": "resumed, unlocked",
+   "scope": "wording-only rebind after comment-only REQ-032 scrub b5ca38f; no regrade",
+   "session_id": "4a077d43-692d-478c-8ec0-d5de04d30235",
+   "started": "2026-12-01T23:19:06-0700",
+   "finished": "2026-12-01T23:21:29-0700",
+   "exit": 0,
+   "brief": "followup5.md",
+   "brief_sha256": "343a1aac58cf173cc2392470957eadaa3c228e03df706a7a56fd6304c503dc9b",
+   "input_manifest_sha256": "c29a5a05bab4941ea19b3ce8b3cf7b2ee1402ff63f5b84dcf1a46d5345be48a3",
+   "input_check": "logs/input-check-turn6.txt: 4 of 4 OK",
+   "rebound": {
+    "pinned_commit": "b5ca38f",
+    "sources_sha256": "440f594f5fa0535499685694787a63f62833bfd75c25f63d504f0a27695c7e68"
+   },
+   "fidelity_json_sha256": "b05556424a9093964f05c487e8f9bd121865fbfbcb5149936bd21aceef0755f5",
+   "audit_md_sha256": "b12b55fc5d242dff23aa049802b9dffb0b51f3dad791d08472be5f7eabe8189e",
+   "verdict": "PASS, 0 blocking reds; 8 files confirmed comment-only"
+  }
+ ]
+}

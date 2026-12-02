@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3"
+  description: "We prove unconditional theorems on overlap readability r(G) of bipartite graphs and r(D) of overlap digraphs. For every k >= 1 and every bipartite graph G that is a forest or has girth at least 6k + 6 (sharpened to 4k + 6), r(G) <= k if and only if E(G) admits a weighting into {1, ..., k} satisfying Chikhi et al.'s P4-rule, and every such weighting is realized by a length-k labeling. Attaching an exhaustion-tree blocker B_{K,k} (|B_{4,3}| = 198) at every vertex of a nonempty C4-free bipartite graph G preserves bipartiteness, connectedness, and girth, enforces strong twin-freeness and Delta(G') = max(Delta(G) + 1, K + 1), and transfers P4-rule weightings when K >= 2k - 1 or (K, k) = (4, 3), yielding r(G) <= 3 iff r(G + B_{K,3}) <= K for all K >= 4 at girth >= 6K + 6. For nonempty E(G), r(D_G) = r(G) + 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.CC"]
+  msc2020: ["05C62", "05C75", "68Q17"]
+
+sources:
+  - title: "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+    type: paper
+    location: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ReadabilityFixedKBipartiteReduction/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ReadabilityFixedKBipartiteReduction"
+  theorems:
+    - name: "readability_eq_zero_iff"
+      informal: "Boundary property (Definitions): `r(G) = 0` iff `E(G)` is empty."
+    - name: "lemma1_padding"
+      informal: "Lemma 1 (padding): an overlap labeling with all strings of length `≤ L` (empty strings allowed) yields one with all strings of length exactly `L` and the same weighting."
+    - name: "lemma2_necessity"
+      informal: "Lemma 2 (necessity; arXiv:1504.04616 Lemma 3.1): the weighting of an overlap labeling satisfies PR."
+    - name: "lemma3_forests"
+      informal: "Lemma 3 (forests; re-proof of the tree case of arXiv:1504.04616 Lemma 3.3): on a bipartite forest with a PR weighting, the Section 3.1 construction gives an overlap labeling whose weighting is `w`."
+    - name: "lemma4_locality"
+      informal: "Lemma 4 (locality): for a `C4`-free bipartite graph with a PR weighting into `[k]`, (a) the final label at `x` depends only on `D(x)`, (b) symbol `(e, i)` occurs in `ℓ(x)` only if `e ∈ D(x)`, and (c) every descending walk has at most `k + 1` edges."
+    - name: "theoremA"
+      informal: "Theorem A (characterization): for `k ≥ 1` and bipartite `G` that is either a forest or of girth `≥ 6k + 6`, `r(G) ≤ k` iff `E` has a PR weighting into `[k]`; moreover every PR weighting into `[k]` is the weighting of an overlap labeling with all strings of length `k`."
+    - name: "propA_prime"
+      informal: "Proposition A' (smaller girth): Theorem A holds with girth `≥ 4k + 6` in place of `6k + 6`."
+    - name: "lemmaE"
+      informal: "Lemma E (exhaustion trees): in a `C4`-free bipartite graph with a PR weighting into `[K]`, if `T_i` (`i ≥ 1`) is rooted at `v` and `K - t₀ < i`, then not all `i` child edges of `v` in the copy have weight `> t₀`."
+    - name: "corollaryE1"
+      informal: "Corollary E1 (exhaustion trees): in a `C4`-free bipartite graph with a PR weighting into `[K]`, if `c` is joined by `cy` to the root `y` of a copy of `T_j` (`j ≥ 1`, not using `cy`) and another edge `cc'` at `c` has the same weight `m` as `cy`, then `m ≤ K - j` (written `m + j ≤ K`)."
+    - name: "lemmaG"
+      informal: "Lemma G (forcing): in a `C4`-free bipartite `G'` containing `B_{K,k}` (`K > k ≥ 1`, `t = K - k`) attached at `x`, every PR weighting into `[K]` satisfies `w(z_{s-1} y_s) = w(f_s)` for all `1 ≤ s ≤ t`, `w(f_s) = s` for `1 ≤ s < t`, and `K - k ≤ w(f_t) < w(e) ≤ K` with `pred_{z_t}(e) = w(f_t)`."
+    - name: "lemmaC"
+      informal: "Lemma C (canonical weighting): a PR weighting `wG` of a `C4`-free bipartite `G` into `[k]` extends by the canonical blocker weighting to a PR weighting of `G' = G + B_{K,k}` into `[K]`."
+    - name: "theoremB"
+      informal: "Theorem B (weighting transfer): for `K > k ≥ 1`, `C4`-free bipartite `G`, and `K ≥ 2k - 1` (written `2k ≤ K + 1`) or `(K, k) = (4, 3)`, `G` has a PR weighting into `[k]` iff `G' = G + B_{K,k}` has a PR weighting into `[K]`."
+    - name: "lemmaP"
+      informal: "Lemma P (properties of `G'`): for bipartite `G` with `V(G)` nonempty and `K > k ≥ 1`, `G' = G + B_{K,k}` is bipartite (extending `side`), connected iff `G` is, preserves girth, has `Δ(G') = max(Δ(G) + 1, K + 1)`, has `|V(G')| = |V(G)| (1 + |B_{K,k}|)` with the closed-form blocker size, and is strongly twin-free whether or not `G` is."
+    - name: "theoremC"
+      informal: "Theorem C (reduction from `3` to every `K ≥ 4`): for `K ≥ 4` and bipartite `G` of girth `≥ 6K + 6` or a forest, `G + B_{K,3}` extends `side` to a bipartition `s'` and satisfies `r(G) ≤ 3 ↔ r(G + B_{K,3}) ≤ K`."
+    - name: "lemmaD"
+      informal: "Lemma D (digraph embedding; `≥` direction arXiv:1504.04616 Lemma A.1): for bipartite `G` with `E` nonempty, `r(D_G) = r(G) + 1`."
+    - name: "prop6_1"
+      informal: "Proposition 6.1 (the reduction keeps the gap at one): for `K ≥ 4` and bipartite `G` with `V(G)` nonempty and girth `≥ 6K + 12`, `G' = G + B_{K,3}` has `r(G') ≥ K`, `r(G') = K ↔ r(G) ≤ 3`, and `r(G') = K + 1` if `r(G) = 4`."
+    - name: "sec8_degree_bound"
+      informal: "Section 8 item 4 (degree bound): if `G` is bipartite with `Δ(G) ≥ 1` and is a forest or has girth `≥ 6 · 2^(Δ - 1) + 6`, then `r(G) ≤ 2^(Δ - 1)`."
+    - name: "c1_reduction_core"
+      informal: "Corollary C1 reduction core (unconditional; NP-completeness wrapper and `(H3)` stay outside Lean): for `K ≥ 4` and `g : ℕ`, `G ↦ G + B_{K,3}` preserves connectedness, bipartiteness, and twin-freeness, maps girth `≥ max(g, 6K + 6)` and `Δ ≤ 4` to girth `≥ g` and `Δ ≤ K + 1` with linear size `|V(G)| (1 + |B_{K,3}|)`, and satisfies `r(G) ≤ 3 ↔ r(G + B_{K,3}) ≤ K`."
+    - name: "c1_np_certificate"
+      informal: "Corollary C1 NP membership certificate (unconditional): for fixed `K : ℕ`, `r(G) ≤ K` iff `G` admits a length-`K` overlap labeling over at most `K |V|` symbols."
+    - name: "d1_reduction_core_four"
+      informal: "Corollary D1 reduction core at `k = 4` (unconditional; uses girth `g' = max(g, 8)`): for connected twin-free bipartite `G` of girth `≥ max(g, 8)` and `Δ(G) ≤ 4`, `G` has girth `≥ g`, `Δ(G) ≤ 4`, and `r(G) ≤ 3 ↔ r(D_G) ≤ 4` (including the trivial case `E = ∅`)."
+    - name: "d1_reduction_core_ge_five"
+      informal: "Corollary D1 reduction core at `k = K + 1 ≥ 5` (unconditional): for `K ≥ 4` and `g : ℕ`, `G ↦ D_{G + B_{K,3}}` maps connected twin-free bipartite `G` of girth `≥ max(g, 6K + 6)` and `Δ(G) ≤ 4` to `D_{G'}` with `G'` connected, twin-free, bipartite, girth `≥ g`, `Δ(G') ≤ K + 1`, `|V(G')| = |V(G)| (1 + |B_{K,3}|)`, and `r(G) ≤ 3 ↔ r(D_{G'}) ≤ K + 1`."
+    - name: "d1_np_certificate"
+      informal: "Corollary D1 NP membership certificate (unconditional): for fixed `k : ℕ`, `r(D) ≤ k` iff `D` admits an injective overlap labeling of some length `L ≤ k` over at most `L |W|` symbols."

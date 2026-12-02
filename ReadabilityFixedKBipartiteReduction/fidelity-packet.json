@@ -1,0 +1,606 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.BlockerVert",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (K k : ℕ) =>\n  Fin (K - k + 1) ⊕\n    Fin (K - k) ⊕\n      (s : Fin (K - k)) × Fin (K - (↑s + 1)) × ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert (K - ↑s)",
+      "value_typed": "fun (K k : ℕ) =>\n  Fin (K - k + 1) ⊕\n    Fin (K - k) ⊕\n      (s : Fin (K - k)) ×\n        Fin (K - ((↑s : ℕ) + 1)) × ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert (K - (↑s : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.C4Free",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => (SimpleGraph.cycleGraph 4).Free G"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.DReadLe",
+      "type": "{W : Type u_1} → (W → W → Prop) → ℕ → Prop",
+      "value": "fun {W : Type u_1} (A : W → W → Prop) (k : ℕ) => ∃ L ≤ k, ReadabilityFixedKBipartiteReduction.HasDigraphLabeling A L"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.DescLastEdges",
+      "type": "{V : Type u_1} → SimpleGraph V → List (V × V) → V → Set (Sym2 V)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (order : List (V × V)) (x : V) =>\n  {e : Sym2 V |\n    ∃ (y : V) (p : G.Walk x y), ReadabilityFixedKBipartiteReduction.IsDescending order p ∧ p.edges.getLast? = some e}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.EdgeBefore",
+      "type": "{V : Type u_1} → List (V × V) → Sym2 V → Sym2 V → Prop",
+      "value": "fun {V : Type u_1} (order : List (V × V)) (e₁ e₂ : Sym2 V) =>\n  ∃ (i : Fin order.length) (j : Fin order.length),\n    ↑i < ↑j ∧ s((order.get i).1, (order.get i).2) = e₁ ∧ s((order.get j).1, (order.get j).2) = e₂",
+      "value_typed": "fun {V : Type u_1} (order : List (V × V)) (e₁ e₂ : Sym2 V) =>\n  ∃ (i : Fin order.length) (j : Fin order.length),\n    (↑i : ℕ) < (↑j : ℕ) ∧ s((order.get i).1, (order.get i).2) = e₁ ∧ s((order.get j).1, (order.get j).2) = e₂"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert.eq_1",
+          "statement": "ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert 0 = Unit"
+        },
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert.eq_2",
+          "statement": "∀ (i : ℕ), ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i.succ = Option (Fin (i + 1) × ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i)"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert",
+      "type": "ℕ → Type",
+      "value": "fun (x : ℕ) => Nat.brecOn x ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert._f"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.ExtendsBip",
+      "type": "{V : Type u_1} →\n  SimpleGraph V → (V → Bool) → (K k : ℕ) → (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → Bool) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (K k : ℕ)\n    (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → Bool) =>\n  ReadabilityFixedKBipartiteReduction.IsBip (ReadabilityFixedKBipartiteReduction.attachBlockers G K k) s' ∧\n    ∀ (x : V), s' (Sum.inl x) = side x"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.HasAttachedBlocker",
+      "type": "{V : Type u_1} →\n  SimpleGraph V → (K k : ℕ) → V → (Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k) → V) → Prop",
+      "value": "fun {V : Type u_1} (G' : SimpleGraph V) (K k : ℕ) (x : V)\n    (φ : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k) → V) =>\n  Function.Injective φ ∧\n    φ none = x ∧\n      (∀ (a b : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k)),\n          G'.Adj (φ a) (φ b) ↔ (ReadabilityFixedKBipartiteReduction.blockerWithHost K k).Adj a b) ∧\n        ∀ (c : ReadabilityFixedKBipartiteReduction.BlockerVert K k) (u : V),\n          G'.Adj (φ (some c)) u → ∃ (d : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k)), φ d = u"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.HasDigraphLabeling",
+      "type": "{W : Type u_1} → (W → W → Prop) → ℕ → Prop",
+      "value": "fun {W : Type u_1} (A : W → W → Prop) (L : ℕ) =>\n  ∃ (ℓ : W → List ℕ),\n    Function.Injective ℓ ∧\n      (∀ (x : W), (ℓ x).length = L) ∧\n        ∀ (x y : W),\n          A x y ↔\n            0 < ReadabilityFixedKBipartiteReduction.ov (ℓ x) (ℓ y) ∧\n              ReadabilityFixedKBipartiteReduction.ov (ℓ x) (ℓ y) < L"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.HasExactLabeling",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (L : ℕ) =>\n  ∃ (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length = L) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.HasExhaustionTreeCopy",
+      "type": "{V : Type u_1} → SimpleGraph V → (i : ℕ) → V → (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i → V) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (i : ℕ) (v : V)\n    (φ : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i → V) =>\n  Function.Injective φ ∧\n    φ (ReadabilityFixedKBipartiteReduction.exhaustionTreeRoot i) = v ∧\n      ∀ (a b : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i),\n        (ReadabilityFixedKBipartiteReduction.exhaustionTreeGraph i).Adj a b → G.Adj (φ a) (φ b)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.HasPRWeighting",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (k : ℕ) =>\n  ∃ (w : Sym2 V → ℕ),\n    ReadabilityFixedKBipartiteReduction.IntoK G w k ∧ ReadabilityFixedKBipartiteReduction.SatisfiesPR G w"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IntoK",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → ℕ) → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (w : Sym2 V → ℕ) (k : ℕ) =>\n  ∀ (u v : V), G.Adj u v → 1 ≤ w s(u, v) ∧ w s(u, v) ≤ k"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsBip",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) =>\n  G.IsBipartiteWith {v : V | side v = false} {v : V | side v = true}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsDescending",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → List (V × V) → {x y : V} → G.Walk x y → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (order : List (V × V)) {x y : V} (p : G.Walk x y) =>\n  List.Pairwise (fun (e₁ e₂ : Sym2 V) => ReadabilityFixedKBipartiteReduction.EdgeBefore order e₂ e₁) p.edges"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsEdgeOrder",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → (Sym2 V → ℕ) → List (V × V) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (w : Sym2 V → ℕ) (order : List (V × V)) =>\n  (∀ e ∈ order, side e.1 = false ∧ side e.2 = true ∧ G.Adj e.1 e.2) ∧\n    (∀ (u v : V), side u = false → side v = true → G.Adj u v → (u, v) ∈ order) ∧\n      order.Nodup ∧ List.Pairwise (fun (e₁ e₂ : V × V) => w s(e₁.1, e₁.2) ≤ w s(e₂.1, e₂.2)) order"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsOverlapLabeling",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → (V → List ℕ) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (ℓ : V → List ℕ) =>\n  ∀ (u v : V), side u = false → side v = true → (G.Adj u v ↔ 0 < ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsRestrictedOrder",
+      "type": "{V : Type u_1} → SimpleGraph V → List (V × V) → List (V × V) → Prop",
+      "value": "fun {V : Type u_1} (H : SimpleGraph V) (order orderH : List (V × V)) =>\n  orderH.Sublist order ∧ ∀ (e : V × V), e ∈ orderH ↔ e ∈ order ∧ H.Adj e.1 e.2"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.IsWeighting",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → ℕ) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (w : Sym2 V → ℕ) => ∀ (u v : V), G.Adj u v → 1 ≤ w s(u, v)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.ReadLe",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (k : ℕ) =>\n  ∃ L ≤ k, ReadabilityFixedKBipartiteReduction.HasExactLabeling G side L"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.SatisfiesPR",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → ℕ) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (w : Sym2 V → ℕ) =>\n  ∀ (a b c d : V),\n    a ≠ c →\n      b ≠ d →\n        a ≠ d →\n          G.Adj a b →\n            G.Adj b c →\n              G.Adj c d →\n                ¬G.Adj a c →\n                  ¬G.Adj b d →\n                    ¬G.Adj a d → w s(a, b) ≤ w s(b, c) → w s(c, d) ≤ w s(b, c) → w s(a, b) + w s(c, d) ≤ w s(b, c)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.TwinFree",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => ∀ (x y : V), G.neighborSet x = G.neighborSet y → x = y"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.attachBlockers",
+      "type": "{V : Type u_1} → SimpleGraph V → (K k : ℕ) → SimpleGraph (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (K k : ℕ) =>\n  SimpleGraph.fromRel fun (a b : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n    match a, b with\n    | Sum.inl u, Sum.inl v => G.Adj u v\n    | Sum.inl val, Sum.inr val_1 => False\n    | Sum.inr (x, c), d =>\n      d =\n        (ReadabilityFixedKBipartiteReduction.blockerParent K k c).elim (Sum.inl x)\n          fun (p : ReadabilityFixedKBipartiteReduction.BlockerVert K k) => Sum.inr (x, p)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.blockerEdgeWeight",
+      "type": "(K k : ℕ) → ReadabilityFixedKBipartiteReduction.BlockerVert K k → ℕ",
+      "value": "fun (K k : ℕ) (x : ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n  match x with\n  | Sum.inl i => if ↑i < K - k then ↑i + 1 else K\n  | Sum.inr (Sum.inl s) => ↑s + 1\n  | Sum.inr (Sum.inr ⟨s, (j, u)⟩) =>\n    match ReadabilityFixedKBipartiteReduction.exhaustionTreeParent (K - ↑s) u with\n    | none => ↑s + 2 + ↑j\n    | some val => ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth (K - ↑s) u",
+      "value_typed": "fun (K k : ℕ) (x : ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n  match x with\n  | Sum.inl i => if (↑i : ℕ) < K - k then (↑i : ℕ) + 1 else K\n  | Sum.inr (Sum.inl s) => (↑s : ℕ) + 1\n  | Sum.inr (Sum.inr ⟨s, (j, u)⟩) =>\n    match ReadabilityFixedKBipartiteReduction.exhaustionTreeParent (K - (↑s : ℕ)) u with\n    | none => (↑s : ℕ) + 2 + (↑j : ℕ)\n    | some val => ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth (K - (↑s : ℕ)) u"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.blockerParent",
+      "type": "(K k : ℕ) →\n  ReadabilityFixedKBipartiteReduction.BlockerVert K k → Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k)",
+      "value": "fun (K k : ℕ) (x : ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n  match x with\n  | Sum.inl i => if h : ↑i + 1 < K - k + 1 then some (Sum.inl ⟨↑i + 1, h⟩) else none\n  | Sum.inr (Sum.inl s) => some (Sum.inl s.castSucc)\n  | Sum.inr (Sum.inr ⟨s, (j, u)⟩) =>\n    some\n      ((ReadabilityFixedKBipartiteReduction.exhaustionTreeParent (K - ↑s) u).elim (Sum.inl s.castSucc)\n        fun (p : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert (K - ↑s)) => Sum.inr (Sum.inr ⟨s, (j, p)⟩))",
+      "value_typed": "fun (K k : ℕ) (x : ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n  match x with\n  | Sum.inl i => if h : (↑i : ℕ) + 1 < K - k + 1 then some (Sum.inl ⟨(↑i : ℕ) + 1, h⟩) else none\n  | Sum.inr (Sum.inl s) => some (Sum.inl s.castSucc)\n  | Sum.inr (Sum.inr ⟨s, (j, u)⟩) =>\n    some\n      ((ReadabilityFixedKBipartiteReduction.exhaustionTreeParent (K - (↑s : ℕ)) u).elim (Sum.inl s.castSucc)\n        fun (p : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert (K - (↑s : ℕ))) =>\n        Sum.inr (Sum.inr ⟨s, (j, p)⟩))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.blockerSize",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (K k : ℕ) =>\n  1 + ∑ s ∈ Finset.range (K - k), ((K - (s + 1)) * ReadabilityFixedKBipartiteReduction.exhaustionTreeSize (K - s) + 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.blockerWithHost",
+      "type": "(K k : ℕ) → SimpleGraph (Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k))",
+      "value": "fun (K k : ℕ) =>\n  SimpleGraph.fromRel fun (a b : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k)) =>\n    match a, b with\n    | none, x => False\n    | some c, d => d = ReadabilityFixedKBipartiteReduction.blockerParent K k c"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.buildLabeling",
+      "type": "{V : Type u_1} → [DecidableEq V] → (Sym2 V → ℕ) → List (V × V) → V → List (Sym2 V × ℕ)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (w : Sym2 V → ℕ) (order : List (V × V)) =>\n  List.foldl (ReadabilityFixedKBipartiteReduction.stepLabel w) (fun (x : V) => []) order"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight.eq_1",
+          "statement": "∀ {V : Type u_1} (K k : ℕ) (wG : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight K k wG = (Sym2.lift : { f : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → ℕ // ∀ (a₁ a₂ : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k), f a₁ a₂ = f a₂ a₁ } → Sym2 (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) → ℕ) ⟨ReadabilityFixedKBipartiteReduction.canonicalPairWeight K k wG, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight",
+      "type": "{V : Type u_1} → (K k : ℕ) → (Sym2 V → ℕ) → Sym2 (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) → ℕ",
+      "value": "fun {V : Type u_1} (K k : ℕ) (wG : Sym2 V → ℕ) =>\n  Sym2.lift ⟨ReadabilityFixedKBipartiteReduction.canonicalPairWeight K k wG, ⋯⟩",
+      "value_typed": "fun {V : Type u_1} (K k : ℕ) (wG : Sym2 V → ℕ) =>\n  (Sym2.lift :\n      { f :\n          V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k →\n            V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → ℕ //\n          ∀ (a₁ a₂ : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k), f a₁ a₂ = f a₂ a₁ } →\n        Sym2 (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) → ℕ)\n    ⟨ReadabilityFixedKBipartiteReduction.canonicalPairWeight K k wG, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.canonicalPairWeight",
+      "type": "{V : Type u_1} →\n  (K k : ℕ) →\n    (Sym2 V → ℕ) →\n      V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k →\n        V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → ℕ",
+      "value": "fun {V : Type u_1} (K k : ℕ) (wG : Sym2 V → ℕ) (a b : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) =>\n  match a, b with\n  | Sum.inl u, Sum.inl v => wG s(u, v)\n  | Sum.inr (fst, c), Sum.inl val => ReadabilityFixedKBipartiteReduction.blockerEdgeWeight K k c\n  | Sum.inl val, Sum.inr (fst, c) => ReadabilityFixedKBipartiteReduction.blockerEdgeWeight K k c\n  | Sum.inr (fst, c₁), Sum.inr (fst_1, c₂) =>\n    (if ReadabilityFixedKBipartiteReduction.blockerParent K k c₁ = some c₂ then\n        ReadabilityFixedKBipartiteReduction.blockerEdgeWeight K k c₁\n      else 0) +\n      if ReadabilityFixedKBipartiteReduction.blockerParent K k c₂ = some c₁ then\n        ReadabilityFixedKBipartiteReduction.blockerEdgeWeight K k c₂\n      else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.digraphReadability",
+      "type": "{W : Type u_1} → (W → W → Prop) → ℕ",
+      "value": "fun {W : Type u_1} (A : W → W → Prop) => sInf {L : ℕ | ReadabilityFixedKBipartiteReduction.HasDigraphLabeling A L}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth.eq_1",
+          "statement": "ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth 0 PUnit.unit = 0"
+        },
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth.eq_2",
+          "statement": "∀ (n : ℕ), ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth n.succ none = 0"
+        },
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth.eq_3",
+          "statement": "∀ (n : ℕ) (fst : Fin (n + 1)) (u : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert n), ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth n.succ (some (fst, u)) = ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth n u + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth",
+      "type": "(i : ℕ) → ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i → ℕ",
+      "value": "fun (x : ℕ) (x_1 : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x → ℕ) x\n    ReadabilityFixedKBipartiteReduction.exhaustionTreeDepth._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeGraph",
+      "type": "(i : ℕ) → SimpleGraph (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i)",
+      "value": "fun (i : ℕ) =>\n  SimpleGraph.fromRel fun (a b : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i) =>\n    ReadabilityFixedKBipartiteReduction.exhaustionTreeParent i a = some b"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeParent.eq_1",
+          "statement": "∀ (n : ℕ) (j : Fin (n + 1)) (u : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert n), ReadabilityFixedKBipartiteReduction.exhaustionTreeParent n.succ (some (j, u)) = some (Option.map (fun (x : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert n) => (j, x)) (ReadabilityFixedKBipartiteReduction.exhaustionTreeParent n u))"
+        },
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeParent.eq_2",
+          "statement": "∀ (x : ℕ) (x_1 : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x), (∀ (n : ℕ) (j : Fin (n + 1)) (u : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert n), x = n.succ → x_1 ≍ some (j, u) → False) → ReadabilityFixedKBipartiteReduction.exhaustionTreeParent x x_1 = none"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeParent",
+      "type": "(i : ℕ) →\n  ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i →\n    Option (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i)",
+      "value": "fun (x : ℕ) (x_1 : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x →\n      Option (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x))\n    x ReadabilityFixedKBipartiteReduction.exhaustionTreeParent._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeRoot",
+      "type": "(i : ℕ) → ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => ()\n  | n.succ => none"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeSize.eq_1",
+          "statement": "ReadabilityFixedKBipartiteReduction.exhaustionTreeSize 0 = 1"
+        },
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeSize.eq_2",
+          "statement": "∀ (i : ℕ), ReadabilityFixedKBipartiteReduction.exhaustionTreeSize i.succ = 1 + (i + 1) * ReadabilityFixedKBipartiteReduction.exhaustionTreeSize i"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeSize",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x ReadabilityFixedKBipartiteReduction.exhaustionTreeSize._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq.eq_1",
+          "statement": "∀ (i : ℕ), ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq i = Nat.rec ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq._aux_1 (fun (x : ℕ) (x_1 : DecidableEq (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x)) => ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq._aux_3 x x_1) i"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq",
+      "type": "(i : ℕ) → DecidableEq (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i)",
+      "value": "fun (i : ℕ) =>\n  Nat.rec ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq._aux_1\n    (fun (x : ℕ) (x_1 : DecidableEq (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x)) =>\n      ReadabilityFixedKBipartiteReduction.exhaustionTreeVertDecidableEq._aux_3 x x_1)\n    i"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype.eq_1",
+          "statement": "∀ (i : ℕ), ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype i = Nat.rec { elems := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._aux_1, complete := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._proof_3 } (fun (x : ℕ) (x_1 : Fintype (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x)) => { elems := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._aux_4 x x_1, complete := ⋯ }) i"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype",
+      "type": "(i : ℕ) → Fintype (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i)",
+      "value": "fun (i : ℕ) =>\n  Nat.rec\n    { elems := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._aux_1,\n      complete := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._proof_3 }\n    (fun (x : ℕ) (x_1 : Fintype (ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert x)) =>\n      { elems := ReadabilityFixedKBipartiteReduction.exhaustionTreeVertFintype._aux_4 x x_1, complete := ⋯ })\n    i"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityFixedKBipartiteReduction.labelingWeight.eq_1",
+          "statement": "∀ {V : Type u_1} (side : V → Bool) (ℓ : V → List ℕ), ReadabilityFixedKBipartiteReduction.labelingWeight side ℓ = (Sym2.lift : { f : V → V → ℕ // ∀ (a₁ a₂ : V), f a₁ a₂ = f a₂ a₁ } → Sym2 V → ℕ) ⟨ReadabilityFixedKBipartiteReduction.pairOverlapWeight side ℓ, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.labelingWeight",
+      "type": "{V : Type u_1} → (V → Bool) → (V → List ℕ) → Sym2 V → ℕ",
+      "value": "fun {V : Type u_1} (side : V → Bool) (ℓ : V → List ℕ) =>\n  Sym2.lift ⟨ReadabilityFixedKBipartiteReduction.pairOverlapWeight side ℓ, ⋯⟩",
+      "value_typed": "fun {V : Type u_1} (side : V → Bool) (ℓ : V → List ℕ) =>\n  (Sym2.lift : { f : V → V → ℕ // ∀ (a₁ a₂ : V), f a₁ a₂ = f a₂ a₁ } → Sym2 V → ℕ)\n    ⟨ReadabilityFixedKBipartiteReduction.pairOverlapWeight side ℓ, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.maxDeg",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) => G.maxDegree"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.ov",
+      "type": "{α : Type u_1} → [DecidableEq α] → List α → List α → ℕ",
+      "value": "fun {α : Type u_1} [DecidableEq α] (x y : List α) =>\n  (List.find? (fun (i : ℕ) => decide ((List.take i x.reverse).reverse = List.take i y))\n        (List.range' 1 (min x.length y.length))).getD\n    0"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.pairOverlapWeight",
+      "type": "{V : Type u_1} → (V → Bool) → (V → List ℕ) → V → V → ℕ",
+      "value": "fun {V : Type u_1} (side : V → Bool) (ℓ : V → List ℕ) (a b : V) =>\n  (if side a = false ∧ side b = true then ReadabilityFixedKBipartiteReduction.ov (ℓ a) (ℓ b) else 0) +\n    if side b = false ∧ side a = true then ReadabilityFixedKBipartiteReduction.ov (ℓ b) (ℓ a) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.predAt",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → (Sym2 V → ℕ) → V → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) (w : Sym2 V → ℕ) (x y : V) =>\n  {z : V | G.Adj x z ∧ z ≠ y ∧ w s(x, z) ≤ w s(x, y)}.sup fun (z : V) => w s(x, z)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.readability",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) =>\n  sInf {L : ℕ | ReadabilityFixedKBipartiteReduction.HasExactLabeling G side L}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.sourceSinkDigraph",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → V → V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (u v : V) => G.Adj u v ∧ side u = false ∧ side v = true"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityFixedKBipartiteReduction.stepLabel",
+      "type": "{V : Type u_1} → [DecidableEq V] → (Sym2 V → ℕ) → (V → List (Sym2 V × ℕ)) → V × V → V → List (Sym2 V × ℕ)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (w : Sym2 V → ℕ) (ℓ : V → List (Sym2 V × ℕ)) (e : V × V) =>\n  have a := ℓ e.1;\n  have b := ℓ e.2;\n  have filler := List.map (fun (x : ℕ) => (s(e.1, e.2), x)) (List.range' 1 (w s(e.1, e.2) - (a.length + b.length)));\n  have lbl := b ++ filler ++ a;\n  fun (x : V) => if x = e.1 ∨ x = e.2 then lbl else ℓ x"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.BlockerVert",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerEdgeWeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerParent",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.blockerSize",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.canonicalPairWeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.digraphReadability",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaG",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaP",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.predAt",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.readability",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityFixedKBipartiteReduction.stepLabel",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "ReadabilityFixedKBipartiteReduction.Spec",
+  "theorems": [
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.c1_np_certificate",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → ∀ (K : ℕ), ReadabilityFixedKBipartiteReduction.ReadLe G side K ↔ ∃ (ℓ : V → List (Fin (K * Fintype.card V))), (∀ (x : V), (ℓ x).length = K) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side fun (x : V) => List.map Fin.val (ℓ x)",
+      "statement_sha256": "486f487d26702b51edc7ba54e043bed02c651d9070eefbf307c9f33449291546"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (K g : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → ↑(max g (6 * K + 6)) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → ∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' ∧ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).Connected ∧ ReadabilityFixedKBipartiteReduction.TwinFree (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ∧ ↑g ≤ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ≤ K + 1 ∧ Fintype.card (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3) = Fintype.card V * (1 + ReadabilityFixedKBipartiteReduction.blockerSize K 3) ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.ReadLe (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' K)",
+      "statement_sha256": "07a52c987a7db4726f916ab92c8ffd9db8dc85154fecd64db3224db3e14711b1",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (K g : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → (↑(max g (6 * K + 6)) : ℕ∞) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → ∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' ∧ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).Connected ∧ ReadabilityFixedKBipartiteReduction.TwinFree (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ∧ (↑g : ℕ∞) ≤ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ≤ K + 1 ∧ Fintype.card (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3) = Fintype.card V * (1 + ReadabilityFixedKBipartiteReduction.blockerSize K 3) ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.ReadLe (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' K)"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.corollaryE1",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (w : Sym2 V → ℕ) (j : ℕ), 1 ≤ j → ∀ (c y c' : V) (φ : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert j → V), ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → ReadabilityFixedKBipartiteReduction.IntoK G w K → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → G.Adj c y → ReadabilityFixedKBipartiteReduction.HasExhaustionTreeCopy G j y φ → (∀ (a b : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert j), (ReadabilityFixedKBipartiteReduction.exhaustionTreeGraph j).Adj a b → s(φ a, φ b) ≠ s(c, y)) → G.Adj c c' → c' ≠ y → w s(c, c') = w s(c, y) → w s(c, y) + j ≤ K",
+      "statement_sha256": "c7aa9ceac34f8fabf04eb4a1eb4de052521b361b13e3612e9293e25a9a6f7459"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.d1_np_certificate",
+      "statement": "∀ {W : Type u_1} [inst : Fintype W] (A : W → W → Prop) (k : ℕ), ReadabilityFixedKBipartiteReduction.DReadLe A k ↔ ∃ L ≤ k, ∃ (ℓ : W → List (Fin (L * Fintype.card W))), Function.Injective ℓ ∧ (∀ (x : W), (ℓ x).length = L) ∧ ∀ (x y : W), A x y ↔ 0 < ReadabilityFixedKBipartiteReduction.ov (List.map Fin.val (ℓ x)) (List.map Fin.val (ℓ y)) ∧ ReadabilityFixedKBipartiteReduction.ov (List.map Fin.val (ℓ x)) (List.map Fin.val (ℓ y)) < L",
+      "statement_sha256": "4032e2a38fefc6c2f5112d8101fd6d6c7aa131603bb8c356b9f0df96a22434fe"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_four",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (g : ℕ), ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → ↑(max g 8) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → ↑g ≤ G.egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.DReadLe (ReadabilityFixedKBipartiteReduction.sourceSinkDigraph G side) 4)",
+      "statement_sha256": "a0cdb984e0e49d5bb68583be0edcea333f9c9bc6d69a67a3328b32b20e81f76d",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (g : ℕ), ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → (↑(max g 8) : ℕ∞) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → (↑g : ℕ∞) ≤ G.egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.DReadLe (ReadabilityFixedKBipartiteReduction.sourceSinkDigraph G side) 4)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (K g : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → ↑(max g (6 * K + 6)) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → ∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' ∧ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).Connected ∧ ReadabilityFixedKBipartiteReduction.TwinFree (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ∧ ↑g ≤ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ≤ K + 1 ∧ Fintype.card (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3) = Fintype.card V * (1 + ReadabilityFixedKBipartiteReduction.blockerSize K 3) ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.DReadLe (ReadabilityFixedKBipartiteReduction.sourceSinkDigraph (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s') (K + 1))",
+      "statement_sha256": "05dfd85f44688543cf60d20eaff7df830b048bf45f4cd85f6e08011c9f58d403",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool) (K g : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → G.Connected → ReadabilityFixedKBipartiteReduction.TwinFree G → (↑(max g (6 * K + 6)) : ℕ∞) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.maxDeg G ≤ 4 → ∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' ∧ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).Connected ∧ ReadabilityFixedKBipartiteReduction.TwinFree (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ∧ (↑g : ℕ∞) ≤ (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3).egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) ≤ K + 1 ∧ Fintype.card (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3) = Fintype.card V * (1 + ReadabilityFixedKBipartiteReduction.blockerSize K 3) ∧ (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.DReadLe (ReadabilityFixedKBipartiteReduction.sourceSinkDigraph (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s') (K + 1))"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemma1_padding",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → ∀ (L : ℕ) (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length ≤ L) → ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ → ∃ (ℓ' : V → List ℕ), (∀ (x : V), (ℓ' x).length = L) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ' ∧ ∀ (u v : V), side u = false → side v = true → ReadabilityFixedKBipartiteReduction.ov (ℓ' u) (ℓ' v) = ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v)",
+      "statement_sha256": "9e4f63f59511569e2cfc2e57bcb462fdd3830c51bdea842032fff461cc8bdb59"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemma2_necessity",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → ∀ (ℓ : V → List ℕ), ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ → ReadabilityFixedKBipartiteReduction.SatisfiesPR G (ReadabilityFixedKBipartiteReduction.labelingWeight side ℓ)",
+      "statement_sha256": "c63e2f48826bf6ef25a8260e15a9cabc077564cb8f1e9ce59effb815d5e1b50a"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemma3_forests",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → G.IsAcyclic → ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IsWeighting G w → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∀ (order : List (V × V)), ReadabilityFixedKBipartiteReduction.IsEdgeOrder G side w order → ∀ (u v : V), side u = false → side v = true → (G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ReadabilityFixedKBipartiteReduction.buildLabeling w order u) (ReadabilityFixedKBipartiteReduction.buildLabeling w order v) = w s(u, v)) ∧ (¬G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ReadabilityFixedKBipartiteReduction.buildLabeling w order u) (ReadabilityFixedKBipartiteReduction.buildLabeling w order v) = 0)",
+      "statement_sha256": "c074fb9f4f5ac2762b4356889dea1beba979faf18d61e597d04857ecfe58efd6"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemma4_locality",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) (side : V → Bool) (k : ℕ), ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G w k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∀ (order : List (V × V)), ReadabilityFixedKBipartiteReduction.IsEdgeOrder G side w order → ∀ (x : V), (∀ (H : SimpleGraph V) (orderH : List (V × V)), H ≤ G → ReadabilityFixedKBipartiteReduction.DescLastEdges G order x ⊆ H.edgeSet → ReadabilityFixedKBipartiteReduction.IsRestrictedOrder H order orderH → ReadabilityFixedKBipartiteReduction.buildLabeling w orderH x = ReadabilityFixedKBipartiteReduction.buildLabeling w order x) ∧ (∀ (e : Sym2 V) (i : ℕ), (e, i) ∈ ReadabilityFixedKBipartiteReduction.buildLabeling w order x → e ∈ ReadabilityFixedKBipartiteReduction.DescLastEdges G order x) ∧ ∀ (y : V) (p : G.Walk x y), ReadabilityFixedKBipartiteReduction.IsDescending order p → p.length ≤ k + 1",
+      "statement_sha256": "017c6404231220fd94d238f5843295fda873f5a0d9a906aacb2052e4e12fa781"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemmaC",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K k : ℕ), 1 ≤ k → k < K → ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → ∀ (wG : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G wG k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G wG → ReadabilityFixedKBipartiteReduction.IntoK (ReadabilityFixedKBipartiteReduction.attachBlockers G K k) (ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight K k wG) K ∧ ReadabilityFixedKBipartiteReduction.SatisfiesPR (ReadabilityFixedKBipartiteReduction.attachBlockers G K k) (ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight K k wG) ∧ ∀ (u v : V), G.Adj u v → ReadabilityFixedKBipartiteReduction.canonicalBlockerWeight K k wG s(Sum.inl u, Sum.inl v) = wG s(u, v)",
+      "statement_sha256": "3fe75c3c40dcfccc0293e7b8932c38ed8d5acc38e96ed35e73f0c954092009c2"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemmaD",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → (∃ (u : V) (v : V), G.Adj u v) → ReadabilityFixedKBipartiteReduction.digraphReadability (ReadabilityFixedKBipartiteReduction.sourceSinkDigraph G side) = ReadabilityFixedKBipartiteReduction.readability G side + 1",
+      "statement_sha256": "ce694fa24d22ded79007287575593b754e27eeac67bde39e82469eaab136931a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.lemmaE",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (w : Sym2 V → ℕ) (i : ℕ), 1 ≤ i → ∀ (t₀ : ℤ) (v : V) (φ : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i → V), ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → ReadabilityFixedKBipartiteReduction.IntoK G w K → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ↑K - t₀ < ↑i → ReadabilityFixedKBipartiteReduction.HasExhaustionTreeCopy G i v φ → ¬∀ (u : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i), ReadabilityFixedKBipartiteReduction.exhaustionTreeParent i u = some (ReadabilityFixedKBipartiteReduction.exhaustionTreeRoot i) → t₀ < ↑(w s(v, φ u))",
+      "statement_sha256": "041ce54cbbb405b0f0d9caeb8561602dfc6fdc7944c9b7e42fb5a71766a6e0d8",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (w : Sym2 V → ℕ) (i : ℕ), 1 ≤ i → ∀ (t₀ : ℤ) (v : V) (φ : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i → V), ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → ReadabilityFixedKBipartiteReduction.IntoK G w K → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → (↑K : ℤ) - t₀ < (↑i : ℤ) → ReadabilityFixedKBipartiteReduction.HasExhaustionTreeCopy G i v φ → ¬∀ (u : ReadabilityFixedKBipartiteReduction.ExhaustionTreeVert i), ReadabilityFixedKBipartiteReduction.exhaustionTreeParent i u = some (ReadabilityFixedKBipartiteReduction.exhaustionTreeRoot i) → t₀ < (↑(w s(v, φ u)) : ℤ)"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemmaG",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G' : SimpleGraph V) (side : V → Bool) (K k : ℕ),\n  1 ≤ k →\n    k < K →\n      ∀ (x : V) (φ : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k) → V),\n        ReadabilityFixedKBipartiteReduction.IsBip G' side →\n          ReadabilityFixedKBipartiteReduction.C4Free G' →\n            ReadabilityFixedKBipartiteReduction.HasAttachedBlocker G' K k x φ →\n              ∀ (w : Sym2 V → ℕ),\n                ReadabilityFixedKBipartiteReduction.IntoK G' w K →\n                  ReadabilityFixedKBipartiteReduction.SatisfiesPR G' w →\n                    (∀ (s : Fin (K - k)), w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inr (Sum.inl s)))) = w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inl s.succ)))) ∧\n                      (∀ (s : Fin (K - k)), ↑s + 1 < K - k → w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inl s.succ))) = ↑s + 1) ∧\n                        ∀ (s : Fin (K - k)),\n                          ↑s + 1 = K - k →\n                            have ztm1 := φ (some (Sum.inl s.castSucc));\n                            have zt := φ (some (Sum.inl s.succ));\n                            K - k ≤ w s(ztm1, zt) ∧ w s(ztm1, zt) < w s(zt, x) ∧ w s(zt, x) ≤ K ∧ ReadabilityFixedKBipartiteReduction.predAt G' w zt x = w s(ztm1, zt)",
+      "statement_sha256": "338061eb35ace8825becb3814d036311d2f30e52cbb7f3fb4c9f61410729d11a",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] (G' : SimpleGraph V) (side : V → Bool) (K k : ℕ),\n  1 ≤ k →\n    k < K →\n      ∀ (x : V) (φ : Option (ReadabilityFixedKBipartiteReduction.BlockerVert K k) → V),\n        ReadabilityFixedKBipartiteReduction.IsBip G' side →\n          ReadabilityFixedKBipartiteReduction.C4Free G' →\n            ReadabilityFixedKBipartiteReduction.HasAttachedBlocker G' K k x φ →\n              ∀ (w : Sym2 V → ℕ),\n                ReadabilityFixedKBipartiteReduction.IntoK G' w K →\n                  ReadabilityFixedKBipartiteReduction.SatisfiesPR G' w →\n                    (∀ (s : Fin (K - k)), w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inr (Sum.inl s)))) = w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inl s.succ)))) ∧\n                      (∀ (s : Fin (K - k)), (↑s : ℕ) + 1 < K - k → w s(φ (some (Sum.inl s.castSucc)), φ (some (Sum.inl s.succ))) = (↑s : ℕ) + 1) ∧\n                        ∀ (s : Fin (K - k)),\n                          (↑s : ℕ) + 1 = K - k →\n                            have ztm1 := φ (some (Sum.inl s.castSucc));\n                            have zt := φ (some (Sum.inl s.succ));\n                            K - k ≤ w s(ztm1, zt) ∧ w s(ztm1, zt) < w s(zt, x) ∧ w s(zt, x) ≤ K ∧ ReadabilityFixedKBipartiteReduction.predAt G' w zt x = w s(ztm1, zt)"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.lemmaP",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V) (side : V → Bool) (K k : ℕ), 1 ≤ k → k < K → ReadabilityFixedKBipartiteReduction.IsBip G side → (∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K k s') ∧ ((ReadabilityFixedKBipartiteReduction.attachBlockers G K k).Connected ↔ G.Connected) ∧ (ReadabilityFixedKBipartiteReduction.attachBlockers G K k).egirth = G.egirth ∧ ReadabilityFixedKBipartiteReduction.maxDeg (ReadabilityFixedKBipartiteReduction.attachBlockers G K k) = max (ReadabilityFixedKBipartiteReduction.maxDeg G + 1) (K + 1) ∧ Fintype.card (V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K k) = Fintype.card V * (1 + ReadabilityFixedKBipartiteReduction.blockerSize K k) ∧ Fintype.card (ReadabilityFixedKBipartiteReduction.BlockerVert K k) = ReadabilityFixedKBipartiteReduction.blockerSize K k ∧ ReadabilityFixedKBipartiteReduction.TwinFree (ReadabilityFixedKBipartiteReduction.attachBlockers G K k)",
+      "statement_sha256": "6d528296a7f4bcc9d6f459f60d46506233b38274f9c00762f89b8d9a8f5d0b71"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.prop6_1",
+      "statement": "∀ {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → ↑(6 * K + 12) ≤ G.egirth → (∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s') ∧ ∀ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' → K ≤ ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' ∧ (ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' = K ↔ ReadabilityFixedKBipartiteReduction.readability G side ≤ 3) ∧ (ReadabilityFixedKBipartiteReduction.readability G side = 4 → ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' = K + 1)",
+      "statement_sha256": "5b5d73346d0e28f64bef0f701a2ea06b32c607d21af03902493607470b5c6d68",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → (↑(6 * K + 12) : ℕ∞) ≤ G.egirth → (∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s') ∧ ∀ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' → K ≤ ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' ∧ (ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' = K ↔ ReadabilityFixedKBipartiteReduction.readability G side ≤ 3) ∧ (ReadabilityFixedKBipartiteReduction.readability G side = 4 → ReadabilityFixedKBipartiteReduction.readability (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' = K + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.propA_prime",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (k : ℕ), 1 ≤ k → ReadabilityFixedKBipartiteReduction.IsBip G side → ↑(4 * k + 6) ≤ G.egirth → (ReadabilityFixedKBipartiteReduction.ReadLe G side k ↔ ReadabilityFixedKBipartiteReduction.HasPRWeighting G k) ∧ ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G w k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∃ (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length = k) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ ∧ ∀ (u v : V), side u = false → side v = true → G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v) = w s(u, v)",
+      "statement_sha256": "e1716d19276a3870f901436a0254c9adc1cacb0c564456b04b74fdfb6a0642b0",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (k : ℕ), 1 ≤ k → ReadabilityFixedKBipartiteReduction.IsBip G side → (↑(4 * k + 6) : ℕ∞) ≤ G.egirth → (ReadabilityFixedKBipartiteReduction.ReadLe G side k ↔ ReadabilityFixedKBipartiteReduction.HasPRWeighting G k) ∧ ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G w k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∃ (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length = k) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ ∧ ∀ (u v : V), side u = false → side v = true → G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v) = w s(u, v)"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → (ReadabilityFixedKBipartiteReduction.readability G side = 0 ↔ ∀ (u v : V), ¬G.Adj u v)",
+      "statement_sha256": "14bccfce920023d3ab6da255fa5a5a9fd44d9116109933de573df14f9e4ed482"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → 1 ≤ ReadabilityFixedKBipartiteReduction.maxDeg G → ↑(6 * 2 ^ (ReadabilityFixedKBipartiteReduction.maxDeg G - 1) + 6) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.ReadLe G side (2 ^ (ReadabilityFixedKBipartiteReduction.maxDeg G - 1))",
+      "statement_sha256": "6dc43f0223cc1b30a74375351dd7d458a59e83b599f17c7b57b3211b41b69c3f",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → 1 ≤ ReadabilityFixedKBipartiteReduction.maxDeg G → (↑(6 * 2 ^ (ReadabilityFixedKBipartiteReduction.maxDeg G - 1) + 6) : ℕ∞) ≤ G.egirth → ReadabilityFixedKBipartiteReduction.ReadLe G side (2 ^ (ReadabilityFixedKBipartiteReduction.maxDeg G - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.theoremA",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (k : ℕ), 1 ≤ k → ReadabilityFixedKBipartiteReduction.IsBip G side → ↑(6 * k + 6) ≤ G.egirth → (ReadabilityFixedKBipartiteReduction.ReadLe G side k ↔ ReadabilityFixedKBipartiteReduction.HasPRWeighting G k) ∧ ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G w k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∃ (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length = k) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ ∧ ∀ (u v : V), side u = false → side v = true → G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v) = w s(u, v)",
+      "statement_sha256": "00978ea325dbf64451769720d2e71aa38fb8e4bf00e74d04cc472a9048e35bef",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (k : ℕ), 1 ≤ k → ReadabilityFixedKBipartiteReduction.IsBip G side → (↑(6 * k + 6) : ℕ∞) ≤ G.egirth → (ReadabilityFixedKBipartiteReduction.ReadLe G side k ↔ ReadabilityFixedKBipartiteReduction.HasPRWeighting G k) ∧ ∀ (w : Sym2 V → ℕ), ReadabilityFixedKBipartiteReduction.IntoK G w k → ReadabilityFixedKBipartiteReduction.SatisfiesPR G w → ∃ (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length = k) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ ∧ ∀ (u v : V), side u = false → side v = true → G.Adj u v → ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v) = w s(u, v)"
+    },
+    {
+      "name": "ReadabilityFixedKBipartiteReduction.theoremB",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K k : ℕ), 1 ≤ k → k < K → ReadabilityFixedKBipartiteReduction.IsBip G side → ReadabilityFixedKBipartiteReduction.C4Free G → 2 * k ≤ K + 1 ∨ K = 4 ∧ k = 3 → (ReadabilityFixedKBipartiteReduction.HasPRWeighting G k ↔ ReadabilityFixedKBipartiteReduction.HasPRWeighting (ReadabilityFixedKBipartiteReduction.attachBlockers G K k) K)",
+      "statement_sha256": "b5742d9c3ce703f6e007317bd9056aa5886a4ab6b7a22a9b6e7de228768d9067"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityFixedKBipartiteReduction.theoremC",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → ↑(6 * K + 6) ≤ G.egirth → (∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s') ∧ ∀ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' → (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.ReadLe (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' K)",
+      "statement_sha256": "7f07a99ae1db195ac17dd649d27567ef52691cd4b0c34e7f26f24034373729c7",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool) (K : ℕ), 4 ≤ K → ReadabilityFixedKBipartiteReduction.IsBip G side → (↑(6 * K + 6) : ℕ∞) ≤ G.egirth → (∃ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s') ∧ ∀ (s' : V ⊕ V × ReadabilityFixedKBipartiteReduction.BlockerVert K 3 → Bool), ReadabilityFixedKBipartiteReduction.ExtendsBip G side K 3 s' → (ReadabilityFixedKBipartiteReduction.ReadLe G side 3 ↔ ReadabilityFixedKBipartiteReduction.ReadLe (ReadabilityFixedKBipartiteReduction.attachBlockers G K 3) s' K)"
+    }
+  ]
+}

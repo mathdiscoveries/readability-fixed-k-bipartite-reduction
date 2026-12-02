@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff",
+    "ReadabilityFixedKBipartiteReduction.lemma1_padding",
+    "ReadabilityFixedKBipartiteReduction.lemma2_necessity",
+    "ReadabilityFixedKBipartiteReduction.lemma3_forests",
+    "ReadabilityFixedKBipartiteReduction.lemma4_locality",
+    "ReadabilityFixedKBipartiteReduction.theoremA",
+    "ReadabilityFixedKBipartiteReduction.propA_prime",
+    "ReadabilityFixedKBipartiteReduction.lemmaE",
+    "ReadabilityFixedKBipartiteReduction.corollaryE1",
+    "ReadabilityFixedKBipartiteReduction.lemmaG",
+    "ReadabilityFixedKBipartiteReduction.lemmaC",
+    "ReadabilityFixedKBipartiteReduction.theoremB",
+    "ReadabilityFixedKBipartiteReduction.lemmaP",
+    "ReadabilityFixedKBipartiteReduction.theoremC",
+    "ReadabilityFixedKBipartiteReduction.lemmaD",
+    "ReadabilityFixedKBipartiteReduction.prop6_1",
+    "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
+    "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
+    "ReadabilityFixedKBipartiteReduction.c1_np_certificate",
+    "ReadabilityFixedKBipartiteReduction.d1_reduction_core_four",
+    "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
+    "ReadabilityFixedKBipartiteReduction.d1_np_certificate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
