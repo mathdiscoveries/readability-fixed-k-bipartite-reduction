@@ -19,6 +19,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24750448",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
       "relation": "isSupplementTo",
       "resource_type": "other"
