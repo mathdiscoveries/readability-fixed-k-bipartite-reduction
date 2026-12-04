@@ -24,6 +24,33 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction."
+  - title: "On the readability of overlap digraphs"
+    authors:
+      - "Rayan Chikhi"
+      - "Paul Medvedev"
+      - "Martin Milanič"
+      - "Sofya Raskhodnikova"
+    id: "https://arxiv.org/abs/1504.04616"
+    type: paper
+    location: "Discrete Applied Mathematics 205 (2016), 35–44 (preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of bipartite and digraph readability , P_4-rule and labeling construction, Theorem 3.1 (trees), Theorem 3.2 (strict P_4-rule factor-2 bracket), Theorem 3.3 (hub."
+  - title: "Bipartite graphs of small readability"
+    authors:
+      - "Rayan Chikhi"
+      - "Vladan Jovičić"
+      - "Stefan Kratsch"
+      - "Paul Medvedev"
+      - "Martin Milanič"
+      - "Sofya Raskhodnikova"
+      - "Nithin Varma"
+    id: "https://arxiv.org/abs/1805.04765"
+    type: paper
+    location: "Theoretical Computer Science 806 (2020), 402–415 (preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition , Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G). Published/alternate record: https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf."
 
 related_formalizations: []
 
