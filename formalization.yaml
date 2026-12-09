@@ -130,3 +130,5 @@ alignment:
       informal: "Proposition 25 (Digraph reduction core at `k = K + 1 ≥ 5`): for `K ≥ 4` and `g : ℕ`, `G ↦ D_{G + B_{K,3}}` maps connected twin-free bipartite `G` of girth `≥ max(g, 6K + 6)` and `Δ(G) ≤ 4` to `D_{G'}` with `G'` connected, twin-free, bipartite, girth `≥ g`, `Δ(G') ≤ K + 1`, `|V(G')| = |V(G)| (1 + |B_{K,3}|)`, and `r(G) ≤ 3 ↔ r(D_{G'}) ≤ K + 1`."
     - name: "d1_np_certificate"
       informal: "Proposition 26 (Digraph finite-alphabet certificate): for fixed `k : ℕ`, `r(D) ≤ k` iff `D` admits an injective overlap labeling of some length `L ≤ k` over at most `L |W|` symbols."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Rayan Chikhi and cited authors in sources."
