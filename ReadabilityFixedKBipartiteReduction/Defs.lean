@@ -22,8 +22,8 @@ public import Mathlib.Order.Lattice.Nat
 
 set_option autoImplicit false
 
-/-! Statements for the high-girth P4-rule characterization and forcing-tree reduction of
-fixed-`k` bipartite and digraph overlap readability to `k = 3`.
+/-! Statements for the high-girth P4-rule characterization and forcing-tree reductions
+from `k = 3` bipartite readability to larger fixed-`k` bipartite and digraph overlap readability.
 
 A finite simple bipartite graph `G = (V_s, V_p, E)` is represented as `G : SimpleGraph V` on
 `[Fintype V]` with bipartition `side : V → Bool` (`false` for `V_s`, `true` for `V_p`). Strings

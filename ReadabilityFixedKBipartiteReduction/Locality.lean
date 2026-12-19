@@ -292,7 +292,7 @@ theorem descending_walk_length_le {V : Type*}
     exact (hw _ _ (SimpleGraph.Walk.adj_getVert_succ p (by omega))).1
   omega
 
-/-- Lemma 4 (locality): complete statement matching `Spec.lean`. -/
+/-- Lemma 4 (locality): complete statement matching `Challenge.lean`. -/
 theorem lemma4_locality_aux {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     (side : V → Bool) (k : ℕ) (hb : IsBip G side) (h4 : C4Free G) (w : Sym2 V → ℕ)
     (hw : IntoK G w k) (hpr : SatisfiesPR G w) (order : List (V × V))

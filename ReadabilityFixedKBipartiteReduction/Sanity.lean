@@ -14,7 +14,7 @@ set_option autoImplicit false
 Nothing here uses a theorem of `Spec` as a proof term; only definitions from `Spec` and Mathlib
 are used.
 
-1. **Non-vacuity witnesses (`<thm>_nonvacuous`):** Every one of the 22 Spec theorems has an
+1. **Hypothesis-satisfiability witnesses (`<thm>_nonvacuous`):** Every one of the 22 Spec theorems has an
    axiom-clean witness proving its hypotheses (and any unfolded universal antecedents) are jointly
    satisfiable.
 2. **Affirmative and negative definition tests:** Every definition and abbreviation in the trusted
@@ -626,14 +626,14 @@ theorem wBlk21_pr : SatisfiesPR (blockerWithHost 2 1) wBlk21 := by
       · exact absurd (hap.trans hcp.symm) hac
       · exact absurd hb hnb
 
-/-! ## Non-vacuity witnesses for all 22 Spec theorems -/
+/-! ## Hypothesis-satisfiability witnesses for all 22 Spec theorems -/
 
-/-- Non-vacuity of `readability_eq_zero_iff`: `K₂`. -/
+/-- Hypothesis-satisfiability witness for `readability_eq_zero_iff`: `K₂`. -/
 theorem readability_eq_zero_iff_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, k2_bip, trivial⟩
 
-/-- Non-vacuity of `lemma1_padding`: `K₂` with length-1 labeling. -/
+/-- Hypothesis-satisfiability witness for `lemma1_padding`: `K₂` with length-1 labeling. -/
 theorem lemma1_padding_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side)
       (L : ℕ) (ℓ : V → List ℕ) (_ : ∀ x, (ℓ x).length ≤ L) (_ : IsOverlapLabeling G side ℓ),
@@ -641,7 +641,7 @@ theorem lemma1_padding_nonvacuous :
   ⟨Fin 2, inferInstance, K2, sideK2, k2_bip, 1, fun _ => [0], fun _ => le_rfl, k2_labeling_one,
     trivial⟩
 
-/-- Non-vacuity of `lemma2_necessity` (including unfolded `SatisfiesPR` antecedent): `P₄` with
+/-- Hypothesis-satisfiability witness for `lemma2_necessity` (including unfolded `SatisfiesPR` antecedent): `P₄` with
 overlap weights `(1, 2, 1)`. -/
 theorem lemma2_necessity_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side)
@@ -655,7 +655,7 @@ theorem lemma2_necessity_nonvacuous :
     0, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, by decide, by decide, by decide, trivial⟩
 
-/-- Non-vacuity of `lemma3_forests`: `K₂` with weight `1` and edge order `[(0, 1)]`. -/
+/-- Hypothesis-satisfiability witness for `lemma3_forests`: `K₂` with weight `1` and edge order `[(0, 1)]`. -/
 theorem lemma3_forests_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (side : V → Bool)
       (_ : IsBip G side) (_ : G.IsAcyclic) (w : Sym2 V → ℕ) (_ : IsWeighting G w)
@@ -669,7 +669,7 @@ theorem lemma3_forests_nonvacuous :
     intro u v hu hv huv
     fin_cases u <;> fin_cases v <;> simp [sideK2, K2] at hu hv huv ⊢
 
-/-- Non-vacuity of `lemma4_locality`: `K₂` with `k = 1`, weight `1`, order `[(0, 1)]`, vertex `0`. -/
+/-- Hypothesis-satisfiability witness for `lemma4_locality`: `K₂` with `k = 1`, weight `1`, order `[(0, 1)]`, vertex `0`. -/
 theorem lemma4_locality_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (side : V → Bool)
       (k : ℕ) (_ : IsBip G side) (_ : C4Free G) (w : Sym2 V → ℕ) (_ : IntoK G w k)
@@ -683,19 +683,19 @@ theorem lemma4_locality_nonvacuous :
     intro u v hu hv huv
     fin_cases u <;> fin_cases v <;> simp [sideK2, K2] at hu hv huv ⊢
 
-/-- Non-vacuity of `theoremA`: `K₂` with `k = 1`. -/
+/-- Hypothesis-satisfiability witness for `theoremA`: `K₂` with `k = 1`. -/
 theorem theoremA_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (k : ℕ) (_ : 1 ≤ k)
       (_ : IsBip G side) (_ : ((6 * k + 6 : ℕ) : ℕ∞) ≤ G.egirth), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, 1, le_rfl, k2_bip, by rw [k2_bip_props.2.2.1]; exact le_top, trivial⟩
 
-/-- Non-vacuity of `propA_prime`: `K₂` with `k = 1`. -/
+/-- Hypothesis-satisfiability witness for `propA_prime`: `K₂` with `k = 1`. -/
 theorem propA_prime_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (k : ℕ) (_ : 1 ≤ k)
       (_ : IsBip G side) (_ : ((4 * k + 6 : ℕ) : ℕ∞) ≤ G.egirth), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, 1, le_rfl, k2_bip, by rw [k2_bip_props.2.2.1]; exact le_top, trivial⟩
 
-/-- Non-vacuity of `lemmaE`: `T₁` (`K₂`) with `K = 1, i = 1, t₀ = 1`. -/
+/-- Hypothesis-satisfiability witness for `lemmaE`: `T₁` (`K₂`) with `K = 1, i = 1, t₀ = 1`. -/
 theorem lemmaE_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (w : Sym2 V → ℕ)
       (i : ℕ) (_ : 1 ≤ i) (t₀ : ℤ) (v : V) (φ : ExhaustionTreeVert i → V)
@@ -725,7 +725,7 @@ theorem lemmaE_nonvacuous :
         subst hja; subst hua
         exact absurd rfl hab.ne
 
-/-- Non-vacuity of `corollaryE1`: `P₄` (`0 - 1 - 2 - 3`) with `K = 2, j = 1, c = 1, y = 2, c' = 0`
+/-- Hypothesis-satisfiability witness for `corollaryE1`: `P₄` (`0 - 1 - 2 - 3`) with `K = 2, j = 1, c = 1, y = 2, c' = 0`
 and weights `(1, 1, 2)`. -/
 theorem corollaryE1_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (w : Sym2 V → ℕ)
@@ -766,7 +766,7 @@ theorem corollaryE1_nonvacuous :
       subst hja; subst hua
       exact absurd rfl hab.ne
 
-/-- Non-vacuity of `lemmaG`: standalone 9-vertex `blockerWithHost 2 1` with canonical weighting. -/
+/-- Hypothesis-satisfiability witness for `lemmaG`: standalone 9-vertex `blockerWithHost 2 1` with canonical weighting. -/
 theorem lemmaG_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G' : SimpleGraph V) (side : V → Bool) (K k : ℕ)
       (_ : 1 ≤ k) (_ : k < K) (x : V) (φ : Option (BlockerVert K k) → V)
@@ -777,7 +777,7 @@ theorem lemmaG_nonvacuous :
     ⟨Function.injective_id, rfl, fun _ _ => Iff.rfl, fun _ u _ => ⟨u, rfl⟩⟩,
     wBlk21, wBlk21_into2, wBlk21_pr, trivial⟩
 
-/-- Non-vacuity of `lemmaC`: `K₂` with `K = 2, k = 1` and weight `1`. -/
+/-- Hypothesis-satisfiability witness for `lemmaC`: `K₂` with `K = 2, k = 1` and weight `1`. -/
 theorem lemmaC_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K k : ℕ)
       (_ : 1 ≤ k) (_ : k < K) (_ : IsBip G side) (_ : C4Free G)
@@ -787,7 +787,7 @@ theorem lemmaC_nonvacuous :
   intro a b c d hac hbd had hab hbc hcd
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp [K2] at hac hab hbc hcd
 
-/-- Non-vacuity of `theoremB`: `K₂` with `(K, k) = (4, 3)`. -/
+/-- Hypothesis-satisfiability witness for `theoremB`: `K₂` with `(K, k) = (4, 3)`. -/
 theorem theoremB_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K k : ℕ)
       (_ : 1 ≤ k) (_ : k < K) (_ : IsBip G side) (_ : C4Free G)
@@ -795,39 +795,39 @@ theorem theoremB_nonvacuous :
   ⟨Fin 2, inferInstance, K2, sideK2, 4, 3, by decide, by decide, k2_bip, k2_c4Free,
     Or.inr ⟨rfl, rfl⟩, trivial⟩
 
-/-- Non-vacuity of `lemmaP`: `K₂` with `(K, k) = (4, 3)`. -/
+/-- Hypothesis-satisfiability witness for `lemmaP`: `K₂` with `(K, k) = (4, 3)`. -/
 theorem lemmaP_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : Nonempty V) (G : SimpleGraph V) (side : V → Bool)
       (K k : ℕ) (_ : 1 ≤ k) (_ : k < K) (_ : IsBip G side), True :=
   ⟨Fin 2, inferInstance, ⟨0⟩, K2, sideK2, 4, 3, by decide, by decide, k2_bip, trivial⟩
 
-/-- Non-vacuity of `theoremC`: `K₂` with `K = 4`. -/
+/-- Hypothesis-satisfiability witness for `theoremC`: `K₂` with `K = 4`. -/
 theorem theoremC_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (_ : 4 ≤ K)
       (_ : IsBip G side) (_ : ((6 * K + 6 : ℕ) : ℕ∞) ≤ G.egirth), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, 4, le_rfl, k2_bip, by rw [k2_bip_props.2.2.1]; exact le_top, trivial⟩
 
-/-- Non-vacuity of `lemmaD`: `K₂` (edge `0 - 1`). -/
+/-- Hypothesis-satisfiability witness for `lemmaD`: `K₂` (edge `0 - 1`). -/
 theorem lemmaD_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side)
       (_ : ∃ u v, G.Adj u v), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, k2_bip, ⟨0, 1, by decide⟩, trivial⟩
 
-/-- Non-vacuity of `prop6_1`: `K₂` with `K = 4`. -/
+/-- Hypothesis-satisfiability witness for `prop6_1`: `K₂` with `K = 4`. -/
 theorem prop6_1_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : Nonempty V) (G : SimpleGraph V) (side : V → Bool)
       (K : ℕ) (_ : 4 ≤ K) (_ : IsBip G side) (_ : ((6 * K + 12 : ℕ) : ℕ∞) ≤ G.egirth), True :=
   ⟨Fin 2, inferInstance, ⟨0⟩, K2, sideK2, 4, le_rfl, k2_bip,
     by rw [k2_bip_props.2.2.1]; exact le_top, trivial⟩
 
-/-- Non-vacuity of `sec8_degree_bound`: `K₂` (`Δ = 1`). -/
+/-- Hypothesis-satisfiability witness for `sec8_degree_bound`: `K₂` (`Δ = 1`). -/
 theorem sec8_degree_bound_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side)
       (_ : 1 ≤ maxDeg G) (_ : ((6 * 2 ^ (maxDeg G - 1) + 6 : ℕ) : ℕ∞) ≤ G.egirth), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, k2_bip, by rw [k2_maxDeg],
     by rw [k2_bip_props.2.2.1]; exact le_top, trivial⟩
 
-/-- Non-vacuity of `c1_reduction_core`: `K₂` with `K = 4, g = 8`. -/
+/-- Hypothesis-satisfiability witness for `c1_reduction_core`: `K₂` with `K = 4, g = 8`. -/
 theorem c1_reduction_core_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K g : ℕ) (_ : 4 ≤ K)
       (_ : IsBip G side) (_ : G.Connected) (_ : TwinFree G)
@@ -835,13 +835,13 @@ theorem c1_reduction_core_nonvacuous :
   ⟨Fin 2, inferInstance, K2, sideK2, 4, 8, le_rfl, k2_bip, k2_bip_props.2.2.2, k2_twinFree,
     by rw [k2_bip_props.2.2.1]; exact le_top, by rw [k2_maxDeg]; decide, trivial⟩
 
-/-- Non-vacuity of `c1_np_certificate`: `K₂` with `K = 4`. -/
+/-- Hypothesis-satisfiability witness for `c1_np_certificate`: `K₂` with `K = 4`. -/
 theorem c1_np_certificate_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (_ : IsBip G side)
       (_ : ℕ), True :=
   ⟨Fin 2, inferInstance, K2, sideK2, k2_bip, 4, trivial⟩
 
-/-- Non-vacuity of `d1_reduction_core_four`: `K₂` with `g = 8`. -/
+/-- Hypothesis-satisfiability witness for `d1_reduction_core_four`: `K₂` with `g = 8`. -/
 theorem d1_reduction_core_four_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (g : ℕ)
       (_ : IsBip G side) (_ : G.Connected) (_ : TwinFree G)
@@ -849,7 +849,7 @@ theorem d1_reduction_core_four_nonvacuous :
   ⟨Fin 2, inferInstance, K2, sideK2, 8, k2_bip, k2_bip_props.2.2.2, k2_twinFree,
     by rw [k2_bip_props.2.2.1]; exact le_top, by rw [k2_maxDeg]; decide, trivial⟩
 
-/-- Non-vacuity of `d1_reduction_core_ge_five`: `K₂` with `K = 4, g = 8`. -/
+/-- Hypothesis-satisfiability witness for `d1_reduction_core_ge_five`: `K₂` with `K = 4, g = 8`. -/
 theorem d1_reduction_core_ge_five_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K g : ℕ) (_ : 4 ≤ K)
       (_ : IsBip G side) (_ : G.Connected) (_ : TwinFree G)
@@ -857,7 +857,7 @@ theorem d1_reduction_core_ge_five_nonvacuous :
   ⟨Fin 2, inferInstance, K2, sideK2, 4, 8, le_rfl, k2_bip, k2_bip_props.2.2.2, k2_twinFree,
     by rw [k2_bip_props.2.2.1]; exact le_top, by rw [k2_maxDeg]; decide, trivial⟩
 
-/-- Non-vacuity of `d1_np_certificate`: `D_{K₂}` with `k = 4`. -/
+/-- Hypothesis-satisfiability witness for `d1_np_certificate`: `D_{K₂}` with `k = 4`. -/
 theorem d1_np_certificate_nonvacuous :
     ∃ (W : Type) (_ : Fintype W) (_ : W → W → Prop) (_ : ℕ), True :=
   ⟨Fin 2, inferInstance, sourceSinkDigraph K2 sideK2, 4, trivial⟩

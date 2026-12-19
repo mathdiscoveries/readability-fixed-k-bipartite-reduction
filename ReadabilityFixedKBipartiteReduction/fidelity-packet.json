@@ -451,9 +451,8 @@
       "kind": "nat_truncating_sub"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
-  "spec_module": "ReadabilityFixedKBipartiteReduction.Spec",
   "theorems": [
     {
       "name": "ReadabilityFixedKBipartiteReduction.c1_np_certificate",

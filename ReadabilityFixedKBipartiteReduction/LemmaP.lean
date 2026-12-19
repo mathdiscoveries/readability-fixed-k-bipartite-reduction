@@ -1056,7 +1056,7 @@ theorem attachBlockers_twinFree {V : Type*} (G : SimpleGraph V) (K k : ℕ)
                   have hu := exhaustionTree_no_two_leaf_children (K - s₁.1) u₁ u₂ q₁ hpu₁ hpu₂ hl1 hl2
                   rw [hu]
 
-/-- Lemma P (properties of `G' = G + B_{K,k}`): complete statement matching `Spec.lean`. -/
+/-- Lemma P (properties of `G' = G + B_{K,k}`): complete statement matching `Challenge.lean`. -/
 theorem lemmaP_aux {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) (side : V → Bool)
     (K k : ℕ) (hk : 1 ≤ k) (hK : k < K) (hb : IsBip G side) :
     (∃ s', ExtendsBip G side K k s') ∧

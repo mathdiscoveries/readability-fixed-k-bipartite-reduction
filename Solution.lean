@@ -8,7 +8,7 @@ module
 public import ReadabilityFixedKBipartiteReduction
 
 /-!
-# Palomar Solution: High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3
+# Palomar Solution: High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability
 
 Re-exports the proved theorems of `ReadabilityFixedKBipartiteReduction` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.

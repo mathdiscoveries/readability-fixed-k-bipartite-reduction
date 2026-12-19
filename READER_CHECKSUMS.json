@@ -1,0 +1,859 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "125096541da0dc21d96e488a1ce3b7f938806c84e0db6022476600049881cab4",
+      "source_lines": 25,
+      "reader_sha256": "7ddbfd651bc8301d5a4cca99d50781bcf1ba85791c5e26710ef3c884fc984e68",
+      "reader_lines": 27,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/Defs.lean",
+      "source_sha256": "0e6c2a13888d3c5f368c95eff84e3f7758c614897987e8cbf699b4db50ae53f2",
+      "source_lines": 342,
+      "reader_sha256": "0e6c2a13888d3c5f368c95eff84e3f7758c614897987e8cbf699b4db50ae53f2",
+      "reader_lines": 342,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4c11255388012fe9a091e3c1f0b3d3ae1ecc8f55cb365eadd5021a5828657041",
+      "dossier_code_sha256": "f24b3f41de98c384272dcfed754b456a212739cfdda06b3c3fe1b551c329e1b7",
+      "dossier_doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "mod_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "4c11255388012fe9a091e3c1f0b3d3ae1ecc8f55cb365eadd5021a5828657041",
+        "3fb4a8db75422f9d793ecbde9efc8bca03fb0bdbd7a0d49bab5ea4cd699d1237"
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/LemmaP.lean",
+      "source_sha256": "930549682b9335c62584177a90322e9941c8de941a400ad9efa3fe351f9815ca",
+      "source_lines": 1077,
+      "reader_sha256": "930549682b9335c62584177a90322e9941c8de941a400ad9efa3fe351f9815ca",
+      "reader_lines": 1077,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a0351bac5612c1c5f26bc1e9eb5bc391cb12763796df8d9b0f898928f81bbc9c",
+      "dossier_code_sha256": "85f6b168c17591675805420773a4af4010ec012909100b042ae925d3ea20f1f2",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "mod_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          1013,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/Locality.lean",
+      "source_sha256": "7066a9e56fbfcd1463b0d678b37a42cad113178cb45b8840602e8ca84ecad7cd",
+      "source_lines": 320,
+      "reader_sha256": "7066a9e56fbfcd1463b0d678b37a42cad113178cb45b8840602e8ca84ecad7cd",
+      "reader_lines": 320,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "78c682a1c992dbccc1faf72eb0e3fc15bc938af9d3a9acfd012bd13db8d1a2c4",
+      "dossier_code_sha256": "221389247755de134568fc0ba3842f1f41bbf637ad793d5c84ccaef3abf491b1",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/Main.lean",
+      "source_sha256": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
+      "source_lines": 267,
+      "reader_sha256": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
+      "reader_lines": 267,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0df49eeb52c0ec80cd060df6112ba325ce00355fc14a9726c5d883bfe8d88d36",
+      "dossier_code_sha256": "1cc9e8a7c3e5674ac7abf47a5758189b553c33fae07b7313f1e714d5a015a548",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/Sanity.lean",
+      "source_sha256": "a00619e320dcb9ee08c793566d9648c349f399a943b6eb5b886b96d75d5b7e36",
+      "source_lines": 1349,
+      "reader_sha256": "a00619e320dcb9ee08c793566d9648c349f399a943b6eb5b886b96d75d5b7e36",
+      "reader_lines": 1349,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5ea93c195ffd27b8a198f25909c69271ac6e5de4ab1990aa749dcac562018045",
+      "dossier_code_sha256": "38082e687fcdab61752001e04a40bd258b9307fa85c1d2bfcf781d4087a1e213",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "mod_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ],
+        [
+          664,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          676,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "mod_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ],
+        [
+          937,
+          false,
+          "mod_doc"
+        ],
+        [
+          937,
+          false,
+          "decl_doc"
+        ],
+        [
+          942,
+          false,
+          "decl_doc"
+        ],
+        [
+          944,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          977,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          997,
+          false,
+          "decl_doc"
+        ],
+        [
+          1011,
+          false,
+          "decl_doc"
+        ],
+        [
+          1014,
+          false,
+          "decl_doc"
+        ],
+        [
+          1024,
+          false,
+          "decl_doc"
+        ],
+        [
+          1026,
+          false,
+          "decl_doc"
+        ],
+        [
+          1033,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "5ea93c195ffd27b8a198f25909c69271ac6e5de4ab1990aa749dcac562018045",
+        "090b2cd529ae27d0f077248e2c3987bb7127b0f52ce4dc2582a80d247a7567db"
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/Verify.lean",
+      "source_sha256": "ad360b3cba8c059f543a890adda95c5b62e6e06f220c1e177422546bcbf4c385",
+      "source_lines": 322,
+      "reader_sha256": "ad360b3cba8c059f543a890adda95c5b62e6e06f220c1e177422546bcbf4c385",
+      "reader_lines": 322,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9afb69689909faf6bdc766812134641cb79f598fe06dd0176473c7dd4bed81bb",
+      "dossier_code_sha256": "2d2182a6f84e909e788900529efc563c69b3f5a2bcff3d399617cede562c0935",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/fidelity-packet.json",
+      "source_sha256": "f14c9580ddec1feb6b87e33c2d62608b270c382864e6663c634ef5ae581f1d1a",
+      "source_lines": 606,
+      "reader_sha256": "a4a0d9e7dfd65c8037cca765c7cc72a3104fa4febf751705eeee139ae9c46923",
+      "reader_lines": 605,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/fidelity.json",
+      "source_sha256": "f80c57da86541a81b28772b14fe92d80450a452ffb132e19bc8082680b14b984",
+      "source_lines": 1414,
+      "reader_sha256": "ab6de82aa34f5df23d09647e4cf596d2fe4a51578481cf4db59af5bfb7cb3804",
+      "reader_lines": 1133,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "ReadabilityFixedKBipartiteReduction/receipt.json",
+      "source_sha256": "8d3cbb33f3ff95fe9f7addb1bd5a808a3e05c59faf09705290225f4ac2201fa7",
+      "source_lines": 7470,
+      "reader_sha256": "903596f3fdbd7b3a72d2e26a963ecb0b11af655325ca0a4148a0dac896356bc0",
+      "reader_lines": 4812,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "1397e7138898576e80ec48106ab760b3705c24c3da0f066e76d963d27936de18",
+      "source_lines": 136,
+      "reader_sha256": "54a34ed86aa2797c97bd443456f11e7b789f94bb9334029d1c720de1a2bdf97e",
+      "reader_lines": 133,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "f5f41dc5cb9b2fa99e6dcbaa7a3247dce8e411c5b748a56fab5397a03c57a38f",
+      "source_lines": 117,
+      "reader_sha256": "4ea85bd2a687b2208038a690cf895c937a75f55e30aef73f9e1b836e4b96e359",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

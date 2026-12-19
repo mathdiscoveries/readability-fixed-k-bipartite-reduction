@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3",
-  "description": "Lean 4 + Mathlib formalization (readability-fixed-k-bipartite-reduction; zero sorry, zero native_decide, standard axioms only). AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
+  "title": "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability",
+  "description": "Lean 4 + Mathlib formalization (readability-fixed-k-bipartite-reduction; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -18,11 +18,6 @@
     "combinatorics"
   ],
   "related_identifiers": [
-    {
-      "identifier": "https://doi.org/10.5281/zenodo.24750448",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint"
-    },
     {
       "identifier": "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
       "relation": "isSupplementTo",

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "readability_fixed_k_bipartite_reduction",
+  "name": "ReadabilityFixedKBipartiteReduction",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

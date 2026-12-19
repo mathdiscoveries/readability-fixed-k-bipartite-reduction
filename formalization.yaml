@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3"
+  name: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
   description: "We prove unconditional theorems on overlap readability r(G) of bipartite graphs and r(D) of overlap digraphs. For every k >= 1 and every bipartite graph G that is a forest or has girth at least 6k + 6 (sharpened to 4k + 6), r(G) <= k if and only if E(G) admits a weighting into {1, ..., k} satisfying Chikhi et al.'s P4-rule, and every such weighting is realized by a length-k labeling. Attaching an exhaustion-tree blocker B_{K,k} (|B_{4,3}| = 198) at every vertex of a nonempty C4-free bipartite graph G preserves bipartiteness, connectedness, and girth, enforces strong twin-freeness and Delta(G') = max(Delta(G) + 1, K + 1), and transfers P4-rule weightings when K >= 2k - 1 or (K, k) = (4, 3), yielding r(G) <= 3 iff r(G + B_{K,3}) <= K for all K >= 4 at girth >= 6K + 6. For nonempty E(G), r(D_G) = r(G) + 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
   authors:
     - "Tyler B. Hughes"
@@ -15,15 +15,15 @@ classification:
   msc2020: ["05C62", "05C75", "68Q17"]
 
 sources:
-  - title: "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3"
+  - title: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.24750448"
+    id: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.24750448"
+    location: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction."
+    note: "The companion paper (titled as above on the companion page; this package title states the complexity-theoretic reduction direction explicitly, from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability). It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "On the readability of overlap digraphs"
     authors:
       - "Rayan Chikhi"
@@ -32,10 +32,10 @@ sources:
       - "Sofya Raskhodnikova"
     id: "https://arxiv.org/abs/1504.04616"
     type: paper
-    location: "Discrete Applied Mathematics 205 (2016), 35–44 (preprint"
+    location: "Discrete Applied Mathematics 205 (2016), 35–44"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of bipartite and digraph readability , P_4-rule and labeling construction, Theorem 3.1 (trees), Theorem 3.2 (strict P_4-rule factor-2 bracket), Theorem 3.3 (hub."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of bipartite and digraph readability, P_4-rule and labeling construction, Theorem 3.1 (trees), and Theorem 3.2 (strict P_4-rule factor-2 bracket)."
   - title: "Bipartite graphs of small readability"
     authors:
       - "Rayan Chikhi"
@@ -47,15 +47,15 @@ sources:
       - "Nithin Varma"
     id: "https://arxiv.org/abs/1805.04765"
     type: paper
-    location: "Theoretical Computer Science 806 (2020), 402–415 (preprint"
+    location: "Theoretical Computer Science 806 (2020), 402–415"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition , Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G). Published/alternate record: https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition, Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G) <= k. Published/alternate record: https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Lean 4 + Mathlib formalization of 22 compared theorems: Solution.lean and the audited ReadabilityFixedKBipartiteReduction library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -65,23 +65,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via ReadabilityFixedKBipartiteReduction/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via ReadabilityFixedKBipartiteReduction/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 22 formal Lean theorem statements against their informal mathematical statements; the pinned ReadabilityFixedKBipartiteReduction/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs. Note on digraphReadability scope: in the shipped library, Digraph.lean proves existence of an injective overlap labeling (hasDigraphLabeling_succ_of_hasExactLabeling) specifically for source-sink digraphs sourceSinkDigraph G side of finite bipartite graphs (the domain of lemmaD and the numeric digraph readability identity and reduction theorems, whereas the general finite-alphabet certificate equivalence d1_np_certificate quantifies over arbitrary finite digraphs); the broader wording in the archived digraphReadability signoff in ReadabilityFixedKBipartiteReduction/fidelity.json reflects an earlier unshipped helper module and does not affect the domain or validity of the shipped theorems. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ReadabilityFixedKBipartiteReduction"

@@ -22,8 +22,8 @@ public import Mathlib.Order.Lattice.Nat
 
 set_option autoImplicit false
 
-/-! Statements for the high-girth P4-rule characterization and forcing-tree reduction of
-fixed-`k` bipartite and digraph overlap readability to `k = 3`.
+/-! Statements for the high-girth P4-rule characterization and forcing-tree reductions
+from `k = 3` bipartite readability to larger fixed-`k` bipartite and digraph overlap readability.
 
 A finite simple bipartite graph `G = (V_s, V_p, E)` is represented as `G : SimpleGraph V` on
 `[Fintype V]` with bipartition `side : V → Bool` (`false` for `V_s`, `true` for `V_p`). Strings
@@ -350,7 +350,7 @@ theorem readability_eq_zero_iff {V : Type*} [Fintype V] (G : SimpleGraph V) (sid
 /-- Lemma 1 (padding): an overlap labeling with all strings of length `≤ L` (empty strings
 allowed) yields one with all strings of length exactly `L` and the same weighting. -/
 theorem lemma1_padding {V : Type*} [Fintype V] (G : SimpleGraph V) (side : V → Bool)
-    (hb : IsBip G side) (L : ℕ) (ℓ : V → List ℕ)
+    (_hb : IsBip G side) (L : ℕ) (ℓ : V → List ℕ)
     (hlen : ∀ x, (ℓ x).length ≤ L) (hlab : IsOverlapLabeling G side ℓ) :
     ∃ ℓ' : V → List ℕ, (∀ x, (ℓ' x).length = L) ∧ IsOverlapLabeling G side ℓ' ∧
       ∀ u v, side u = false → side v = true → ov (ℓ' u) (ℓ' v) = ov (ℓ u) (ℓ v) := by

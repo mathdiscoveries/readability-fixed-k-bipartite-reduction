@@ -12,9 +12,10 @@ set_option autoImplicit false
 
 /-! Verification entrypoint for `ReadabilityFixedKBipartiteReduction`.
 
-Axiom footprints of every public theorem in the library's import closure:
-first the 22 theorems of `Spec.lean` (proved in `Main.lean`), then all
-remaining public theorems across the proved modules and `Sanity.lean`.
+Axiom footprints of the 300 explicitly listed public declarations in this file:
+first the 22 theorems of `Challenge.lean` (proved in `Main.lean`), then 278
+additional public declarations across the proved modules and `Sanity.lean`
+(compiler-generated auxiliary theorems such as `*.eq_1` are not separately queried).
 The kernel check accepts only `propext`, `Classical.choice`, and `Quot.sound`
 (`allow_native_decide: false`). -/
 

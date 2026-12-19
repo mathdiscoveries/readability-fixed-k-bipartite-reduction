@@ -1,556 +1,8 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": false,
   "verify_file": "ReadabilityFixedKBipartiteReduction/Verify.lean",
-  "declarations_verified": 300,
-  "axioms_stdout_sha256": "138f5cec43099cc987db01274dbcc5388605a331ab78fa2dc900435103202482",
+  "print_axioms_statements": 300,
   "kernel_bound": true,
-  "spec_footguns": [
-    {
-      "file": "Spec.lean",
-      "line": 245,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.BlockerVert",
-      "snippet": "Fin (K - k + 1) ⊕ Fin (K - k) ⊕",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 292,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.blockerEdgeWeight",
-      "snippet": "| .inl i => if i.1 < K - k then i.1 + 1 else K",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 250,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.blockerParent",
-      "snippet": "| .inl i => if h : i.1 + 1 < K - k + 1 then some (.inl ⟨i.1 + 1, h⟩) else none",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 258,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.blockerSize",
-      "snippet": "1 + ∑ s ∈ Finset.range (K - k), ((K - (s + 1)) * exhaustionTreeSize (K - s) + 2)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.Spec",
-      "line": null,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.Spec",
-      "line": null,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.canonicalPairWeight",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.Spec",
-      "line": null,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 340,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReduction.digraphReadability",
-      "api": "sInf",
-      "snippet": "sInf {L : ℕ | HasDigraphLabeling A L}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 419,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaE",
-      "snippet": "(ht : (K : ℤ) - t₀ < (i : ℤ)) (hcopy : HasExhaustionTreeCopy G i v φ) :",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 445,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaG",
-      "snippet": "(∀ s : Fin (K - k),",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.Spec",
-      "line": null,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.lemmaP",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReduction.predAt",
-      "details": [
-        "Finset.sup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 86,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReduction.readability",
-      "api": "sInf",
-      "snippet": "sInf {L : ℕ | HasExactLabeling G side L}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 524,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
-      "snippet": "(hg : ((6 * 2 ^ (maxDeg G - 1) + 6 : ℕ) : ℕ∞) ≤ G.egirth) :",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 159,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReduction.stepLabel",
-      "snippet": "let filler := (List.range' 1 (w s(e.1, e.2) - (a.length + b.length))).map (s(e.1, e.2), ·)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 190,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.BValid",
-      "snippet": "| .z s => s ≤ K - k",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 165,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.IsTVert",
-      "snippet": "∀ (j c : ℕ), p[j]? = some c → c < i - j",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 50,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.OverlapsBy",
-      "snippet": "1 ≤ i ∧ i ≤ x.length ∧ i ≤ y.length ∧ x.drop (x.length - i) = y.take i",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 224,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.bDepth",
-      "snippet": "| .z s => K - k - s + 1",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 201,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.bRel",
-      "snippet": "(∃ s : ℕ, 1 ≤ s ∧ s ≤ K - k ∧ a = some (BCode.z (s - 1)) ∧ b = some (BCode.z s)) ∨",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 236,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.blockerSize",
-      "api": "Nat.card",
-      "snippet": "def blockerSize (K k : ℕ) : ℕ := Nat.card (BV K k)",
-      "details": [
-        "Nat.card"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 474,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core",
-      "api": "Nat.card",
-      "snippet": "Nat.card (V × Option (BV K 3)) = Nat.card V * (1 + blockerSize K 3) ∧",
-      "details": [
-        "Nat.card"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 511,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ",
-      "api": "Nat.card",
-      "snippet": "Nat.card (V × Option (BV K 3)) = Nat.card V * (1 + blockerSize K 3) ∧",
-      "details": [
-        "Nat.card"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 367,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryE1",
-      "snippet": "m ≤ K - j",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 269,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.digraphReadability",
-      "api": "sInf",
-      "snippet": "sInf {L : ℕ | ∃ ℓ : W → List ℕ, Function.Injective ℓ ∧ IsDigraphOverlapLabeling D L ℓ}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 242,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.farW",
-      "snippet": "| .z j => if j < K - k then j + 1 else K",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 352,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaE",
-      "snippet": "(ht0 : K - t0 < i) (φ : (exhTree i).Copy H) (v : W)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 379,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaG",
-      "snippet": "(∀ s : ℕ, 1 ≤ s → s < K - k → ∀ zp zs ys : BV K k,",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 421,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
-      "api": "Nat.card",
-      "snippet": "Nat.card (V × Option (BV K k)) = Nat.card V * (1 + blockerSize K k) ∧",
-      "details": [
-        "Nat.card"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 423,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
-      "snippet": "1 + (∑ s ∈ Finset.Icc 1 (K - k), ((K - s) * Nat.card (TVert (K - s + 1)) + 2)) ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 86,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.maxDeg",
-      "api": ".ncard",
-      "snippet": "⨆ v : V, (G.neighborSet v).ncard",
-      "details": [
-        ".ncard",
-        "Set.ncard",
-        "iSup"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 55,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.ov",
-      "api": "sInf",
-      "snippet": "sInf {i : ℕ | OverlapsBy x y i}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 115,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.predW",
-      "api": "sSup",
-      "snippet": "sSup {m : ℕ | ∃ y : W, H.Adj x y ∧ s(x, y) ≠ e ∧ w s(x, y) ≤ w e ∧ m = w s(x, y)}",
-      "details": [
-        "sSup",
-        "SupSet.sSup"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 131,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.processEdge",
-      "snippet": "ℓ p.2 ++ ((List.range (w s(p.1, p.2) - (ℓ p.1).length - (ℓ p.2).length)).map",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 73,
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.readability",
-      "api": "sInf",
-      "snippet": "sInf {L : ℕ | ∃ ℓ : V → List ℕ, IsOverlapLabeling G side ℓ ∧ ∀ v, (ℓ v).length = L}",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 458,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound",
-      "snippet": "(hG : G.IsAcyclic ∨ ((6 * 2 ^ (maxDeg G - 1) + 6 : ℕ) : ℕ∞) ≤ G.egirth) :",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-      "line": null,
-      "kind": "modulo_operator",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.sideExt",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 405,
-      "kind": "nat_truncating_sub",
-      "declaration": "ReadabilityFixedKBipartiteReductionBlind.theoremB",
-      "snippet": "(hK : 2 * k - 1 ≤ K ∨ (K = 4 ∧ k = 3)) :",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    }
-  ],
   "fidelity": {
     "ok": true,
     "file": "fidelity.json",
@@ -558,24 +10,16 @@
     "strict": true,
     "kernel_bound": true,
     "total_claims": 24,
-    "exact_lean_claims": 21,
-    "lean_coverage_pct": 87.5,
+    "exact_lean_claims": 22,
+    "lean_coverage_pct": 91.7,
     "counts_by_fidelity": {
-      "exact": 21,
+      "exact": 22,
       "weaker": 0,
-      "different": 1,
+      "different": 0,
       "unformalized": 2
     },
-    "g11_summary": "21 of 24 claims exact in Lean",
-    "auditors_count": 1,
     "errors": [],
     "unformalized_claims": [
-      {
-        "claim_id": "C19",
-        "fidelity": "different",
-        "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "The unformalized part of the quoted sentence is complexity-theoretic: READ<=k as a yes/no problem over an input encoding of size |V| + |E|, and the NP-membership claim it serves (a certificate checkable in polynomial time). Mathlib v4.35.0 has no complexity classes P or NP, no notion of a yes/no problem with an input-size measure, and no polynomial-time many-one reductions; Turing.TM2ComputableInPolyTime.comp is an open proof_wanted. This is standard complexity-theory literature absent from Mathlib, the same barrier as C23/C24. The mathematical core, that r(G) <= K iff an exact-length-K overlap labeling over Fin (K * |V|) exists, is proved unconditionally in Lean as c1_np_certificate."
-      },
       {
         "claim_id": "C23",
         "fidelity": "unformalized",
@@ -590,7 +34,1499 @@
       }
     ]
   },
-  "fidelity_evidence_sha256": "dc4b103c20ba6066ce1ea36499846509d5be3da6d53e1e4a838d60267479d42e",
+  "target": "ReadabilityFixedKBipartiteReduction",
+  "sanity_file": "ReadabilityFixedKBipartiteReduction/Sanity.lean",
+  "source_files": 16,
+  "sources_sha256": "0570a81136ea12a525a7dbd4a1cfe28b3e9d6e49556f0c288c92ec2fe5932081",
+  "per_file_sha256": {
+    "ReadabilityFixedKBipartiteReduction.lean": "ee1e414fd1f55c2bc1306f2daf10c8f0d597244a305835bcc2a0be872225c3dc",
+    "ReadabilityFixedKBipartiteReduction/Basic.lean": "d161766d267464682aa7c4453f6bec9e07160e1d1219f37b35c8e73fc0010f36",
+    "ReadabilityFixedKBipartiteReduction/Blocker.lean": "a0faa60e0e2659ed2a51342596d15021604678e43d7feb546ddac51f8eb69816",
+    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": "189e668864e9a1d0b1d9a16e86dd01dcce5230fbd78deba0d735af127f6be937",
+    "ReadabilityFixedKBipartiteReduction/Defs.lean": "0e6c2a13888d3c5f368c95eff84e3f7758c614897987e8cbf699b4db50ae53f2",
+    "ReadabilityFixedKBipartiteReduction/Digraph.lean": "10e8e262529d422bf33f6606854c4547364f5eff50cec97f7f210cc202e2f599",
+    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": "1c5002c33ec8f2d440234d38645c99ba0a670583b3ebe87fc4caf53d7a7d648f",
+    "ReadabilityFixedKBipartiteReduction/Forest.lean": "7bc9daf396ec3e1a003f7ed627f2daa380288956ca261fb913cac93e499c32e5",
+    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": "930549682b9335c62584177a90322e9941c8de941a400ad9efa3fe351f9815ca",
+    "ReadabilityFixedKBipartiteReduction/Locality.lean": "7066a9e56fbfcd1463b0d678b37a42cad113178cb45b8840602e8ca84ecad7cd",
+    "ReadabilityFixedKBipartiteReduction/Main.lean": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
+    "ReadabilityFixedKBipartiteReduction/Overlap.lean": "a0cb794dc8ac9525e452a87f234c2d8e6f0d9dec1f3661374722343b6051ecdb",
+    "ReadabilityFixedKBipartiteReduction/Sanity.lean": "a00619e320dcb9ee08c793566d9648c349f399a943b6eb5b886b96d75d5b7e36",
+    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": "29dc7e33516a2ac55ec9e45ad9ec7cf9ff80543c8216f4ffa093d709239bc976",
+    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": "6737041ab79effac39b026d9bdeddb0c6665142df765d790f238ba7e7b7cc73d",
+    "ReadabilityFixedKBipartiteReduction/Verify.lean": "ad360b3cba8c059f543a890adda95c5b62e6e06f220c1e177422546bcbf4c385"
+  },
+  "inputs_sha256": {
+    "ReadabilityFixedKBipartiteReduction/Verify.lean": "ad360b3cba8c059f543a890adda95c5b62e6e06f220c1e177422546bcbf4c385",
+    "ReadabilityFixedKBipartiteReduction.lean": "ee1e414fd1f55c2bc1306f2daf10c8f0d597244a305835bcc2a0be872225c3dc",
+    "ReadabilityFixedKBipartiteReduction/Basic.lean": "d161766d267464682aa7c4453f6bec9e07160e1d1219f37b35c8e73fc0010f36",
+    "ReadabilityFixedKBipartiteReduction/Blocker.lean": "a0faa60e0e2659ed2a51342596d15021604678e43d7feb546ddac51f8eb69816",
+    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": "189e668864e9a1d0b1d9a16e86dd01dcce5230fbd78deba0d735af127f6be937",
+    "ReadabilityFixedKBipartiteReduction/Defs.lean": "0e6c2a13888d3c5f368c95eff84e3f7758c614897987e8cbf699b4db50ae53f2",
+    "ReadabilityFixedKBipartiteReduction/Digraph.lean": "10e8e262529d422bf33f6606854c4547364f5eff50cec97f7f210cc202e2f599",
+    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": "1c5002c33ec8f2d440234d38645c99ba0a670583b3ebe87fc4caf53d7a7d648f",
+    "ReadabilityFixedKBipartiteReduction/Forest.lean": "7bc9daf396ec3e1a003f7ed627f2daa380288956ca261fb913cac93e499c32e5",
+    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": "930549682b9335c62584177a90322e9941c8de941a400ad9efa3fe351f9815ca",
+    "ReadabilityFixedKBipartiteReduction/Locality.lean": "7066a9e56fbfcd1463b0d678b37a42cad113178cb45b8840602e8ca84ecad7cd",
+    "ReadabilityFixedKBipartiteReduction/Main.lean": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
+    "ReadabilityFixedKBipartiteReduction/Overlap.lean": "a0cb794dc8ac9525e452a87f234c2d8e6f0d9dec1f3661374722343b6051ecdb",
+    "ReadabilityFixedKBipartiteReduction/Sanity.lean": "a00619e320dcb9ee08c793566d9648c349f399a943b6eb5b886b96d75d5b7e36",
+    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": "29dc7e33516a2ac55ec9e45ad9ec7cf9ff80543c8216f4ffa093d709239bc976",
+    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": "6737041ab79effac39b026d9bdeddb0c6665142df765d790f238ba7e7b7cc73d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "4ea85bd2a687b2208038a690cf895c937a75f55e30aef73f9e1b836e4b96e359"
+  },
+  "per_file_code_signatures": {
+    "ReadabilityFixedKBipartiteReduction.lean": {
+      "code_sha256": "b731da74fd933e44eb53600a58546bc950c63a8a886781eee8e4fc1f49dde9fd",
+      "code_lines": 15,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Basic.lean": {
+      "code_sha256": "627b8754cee3b7b7fca3a719f145dc0f26a447b26920db7680ccf6ef2ff51c96",
+      "code_lines": 5,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Blocker.lean": {
+      "code_sha256": "7394656e07eaeb318d95e5b0e5f5a62f43131d670b159e474bdb5b03ba5b623a",
+      "code_lines": 1264,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "mod_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          635,
+          false,
+          "decl_doc"
+        ],
+        [
+          1097,
+          false,
+          "decl_doc"
+        ],
+        [
+          1105,
+          false,
+          "mod_doc"
+        ],
+        [
+          1105,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": {
+      "code_sha256": "d9c004c73826f576125d42d54ba752c3b87aaa5d82a9040f02f69ae55fabc3fd",
+      "code_lines": 155,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Defs.lean": {
+      "code_sha256": "f24b3f41de98c384272dcfed754b456a212739cfdda06b3c3fe1b551c329e1b7",
+      "code_lines": 183,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "mod_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Digraph.lean": {
+      "code_sha256": "1900ee0bb471435b811136e9a63fb8eb1ba76023224abf91819439efa77e0975",
+      "code_lines": 295,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": {
+      "code_sha256": "0c7e7eae1b85f1f6b6c5ff0c62aebfc7fd471ba8bb68a609d96ebc92c83a2626",
+      "code_lines": 139,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Forest.lean": {
+      "code_sha256": "0c5cfa488f83b247f556dff02017ee777c49d38344484435a11208b324173662",
+      "code_lines": 977,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": {
+      "code_sha256": "85f6b168c17591675805420773a4af4010ec012909100b042ae925d3ea20f1f2",
+      "code_lines": 1030,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "mod_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          1013,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Locality.lean": {
+      "code_sha256": "221389247755de134568fc0ba3842f1f41bbf637ad793d5c84ccaef3abf491b1",
+      "code_lines": 287,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Main.lean": {
+      "code_sha256": "1cc9e8a7c3e5674ac7abf47a5758189b553c33fae07b7313f1e714d5a015a548",
+      "code_lines": 171,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Overlap.lean": {
+      "code_sha256": "d07d8a583e5e74c19d7ac0aa37122f46ffd187da84a09cfd41615aa11b2ba222",
+      "code_lines": 732,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          252,
+          false,
+          "mod_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "mod_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          544,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "mod_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          703,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Sanity.lean": {
+      "code_sha256": "38082e687fcdab61752001e04a40bd258b9307fa85c1d2bfcf781d4087a1e213",
+      "code_lines": 1056,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "mod_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ],
+        [
+          664,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          676,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "mod_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ],
+        [
+          937,
+          false,
+          "mod_doc"
+        ],
+        [
+          937,
+          false,
+          "decl_doc"
+        ],
+        [
+          942,
+          false,
+          "decl_doc"
+        ],
+        [
+          944,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          977,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          997,
+          false,
+          "decl_doc"
+        ],
+        [
+          1011,
+          false,
+          "decl_doc"
+        ],
+        [
+          1014,
+          false,
+          "decl_doc"
+        ],
+        [
+          1024,
+          false,
+          "decl_doc"
+        ],
+        [
+          1026,
+          false,
+          "decl_doc"
+        ],
+        [
+          1033,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": {
+      "code_sha256": "e6b5e16a61a83437b610415b6cc7eba756352ce8bd14bd5bffbdb0aa523ab3e1",
+      "code_lines": 606,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "mod_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": {
+      "code_sha256": "bf2294dc9b7ce786f9ee2aa28cb5ac7818d7f742ad7ed0d3167eb7a59e5631db",
+      "code_lines": 515,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ReadabilityFixedKBipartiteReduction/Verify.lean": {
+      "code_sha256": "2d2182a6f84e909e788900529efc563c69b3f5a2bcff3d399617cede562c0935",
+      "code_lines": 304,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "4ea85bd2a687b2208038a690cf895c937a75f55e30aef73f9e1b836e4b96e359",
+    "lakefile.toml": "e62ea931127d2fcaf4b1778e8bc4fac6353edfab3b499a6b7020efea4f0b545d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "theorems": [
+      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_of_parent",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_bip",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_bip_props",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_c4Free",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_twinFree",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_maxDeg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_labeling_one",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_exact_one",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_exact_zero",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_readLe_one",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_readLe_zero",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_readability",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_digraph_labeling_two",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_zero",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_one",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_dreadLe_two",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_dreadLe_one",
+      "ReadabilityFixedKBipartiteReduction.Sanity.k2_digraphReadability",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_bip",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_c4Free",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_lab_ok",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_121_satisfiesPR",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_232_not_satisfiesPR",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_112_into2",
+      "ReadabilityFixedKBipartiteReduction.Sanity.p4_112_pr",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_eq_zero_of_parent_none",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_depth",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_depth",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_bip",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_c4Free",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blk21_cases",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blk21_parent_ne_symm",
+      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_parent_edge",
+      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_into2",
+      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_two_partner",
+      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_one_hub",
+      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_pr",
+      "ReadabilityFixedKBipartiteReduction.Sanity.readability_eq_zero_iff_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemma1_padding_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemma2_necessity_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemma3_forests_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemma4_locality_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.theoremA_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.propA_prime_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaE_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.corollaryE1_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaG_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaC_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.theoremB_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaP_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.theoremC_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaD_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.prop6_1_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.sec8_degree_bound_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.c1_reduction_core_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.c1_np_certificate_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_four_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_ge_five_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.d1_np_certificate_nonvacuous",
+      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_whole_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.ov_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.ov_zero_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.ov_self_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.ov_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isBip_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isBip_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.readLe_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.readLe_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.readability_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.readability_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.twinFree_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.twinFree_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.intoK_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.intoK_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.predAt_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.predAt_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isDescending_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isDescending_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_aff",
+      "ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_neg",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_strict_pr_not_necessary",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_pad_wrong_side",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_reused_symbols",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_pred_strict",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_walk_bound_k_sharp",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_sizes_caught",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_truncate_65",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_empty_host_lemmaP",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_digraph_no_shift",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_empty_edges",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_pad_wrong_side",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_colour_index_weights",
+      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_c6_pr_weighting"
+    ],
+    "nonvacuous_witnesses": 22,
+    "positive_tests": 85,
+    "negative_tests": 58,
+    "errors": []
+  },
+  "declarations_verified": 300,
+  "axioms_stdout_sha256": "138f5cec43099cc987db01274dbcc5388605a331ab78fa2dc900435103202482",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1027,13 +1963,11 @@
     ],
     "custom_definition_count": 128,
     "spec_comparator_checked": 90,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
     "errors": [],
-    "spec_module": "ReadabilityFixedKBipartiteReduction.Spec",
     "statements": {
       "ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → (ReadabilityFixedKBipartiteReduction.readability G side = 0 ↔ ∀ (u v : V), ¬G.Adj u v)",
       "ReadabilityFixedKBipartiteReduction.lemma1_padding": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityFixedKBipartiteReduction.IsBip G side → ∀ (L : ℕ) (ℓ : V → List ℕ), (∀ (x : V), (ℓ x).length ≤ L) → ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ → ∃ (ℓ' : V → List ℕ), (∀ (x : V), (ℓ' x).length = L) ∧ ReadabilityFixedKBipartiteReduction.IsOverlapLabeling G side ℓ' ∧ ∀ (u v : V), side u = false → side v = true → ReadabilityFixedKBipartiteReduction.ov (ℓ' u) (ℓ' v) = ReadabilityFixedKBipartiteReduction.ov (ℓ u) (ℓ v)",
@@ -1247,380 +2181,6 @@
       "ReadabilityFixedKBipartiteReduction.digraphReadability",
       "ReadabilityFixedKBipartiteReduction.HasDigraphLabeling",
       "ReadabilityFixedKBipartiteReduction.DReadLe"
-    ],
-    "footguns": [
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.BlockerVert",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.blockerEdgeWeight",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.blockerParent",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.blockerSize",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.c1_reduction_core",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.canonicalPairWeight",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReduction.digraphReadability",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.lemmaG",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.lemmaP",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReduction.predAt",
-        "details": [
-          "Finset.sup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReduction.readability",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.sec8_degree_bound",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReduction.stepLabel",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.BValid",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.IsTVert",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.OverlapsBy",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.bDepth",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.bRel",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.blockerSize",
-        "details": [
-          "Nat.card"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core",
-        "details": [
-          "Nat.card"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ",
-        "details": [
-          "Nat.card"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.corollaryE1",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.digraphReadability",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.farW",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaE",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaG",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
-        "details": [
-          "Nat.card"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.maxDeg",
-        "details": [
-          "Set.ncard",
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.ov",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.predW",
-        "details": [
-          "SupSet.sSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.processEdge",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.readability",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "modulo_operator",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.sideExt",
-        "details": [
-          "HMod.hMod",
-          "HMod.hMod at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "ReadabilityFixedKBipartiteReduction.SpecBlind",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ReadabilityFixedKBipartiteReductionBlind.theoremB",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      }
     ],
     "orphan_instances": [],
     "sanity_theorems": [
@@ -4239,2838 +4799,14 @@
         "name": "ReadabilityFixedKBipartiteReduction.Sanity.theoremC_nonvacuous",
         "statement": "∃ (V : Type) (x : Fintype V) (G : SimpleGraph V) (side : V → Bool) (K : ℕ) (_ : 4 ≤ K) (_ : ReadabilityFixedKBipartiteReduction.IsBip G side) (_ : ↑(6 * K + 6) ≤ G.egirth), True"
       }
-    ],
-    "bridges": [
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemma3_forests"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma3_forests_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemma3_forests"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemma1_padding"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma1_padding_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemma1_padding"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemma4_locality"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma4_locality_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemma4_locality"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.d1_reduction_core_ge_five"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_ge_five_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.corollaryE1"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.corollaryE1_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryE1"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.theoremB"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremB_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.theoremB"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.prop6_1"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.prop6_1_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.proposition6_1"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemmaP"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaP_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemmaP"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.readability_eq_zero_iff"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.readability_eq_zero_iff_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.readability_eq_zero_iff"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemmaC"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaC_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemmaC"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemmaE"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaE_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemmaE"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.c1_reduction_core"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_reduction_core_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemmaG"
-        ],
-        "kind": "implication",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaG_of_spec",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemmaG"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.d1_np_certificate"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_np_certificate_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_certificate"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemmaD"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaD_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemmaD"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.lemma2_necessity"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma2_necessity_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.lemma2_necessity"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.theoremC"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremC_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.theoremC"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.d1_reduction_core_four"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_four_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_four"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.sec8_degree_bound"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.sec8_degree_bound_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.propA_prime"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.propA_prime_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.propositionA'"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.theoremA"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremA_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.theoremA"
-        ]
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "ReadabilityFixedKBipartiteReduction.c1_np_certificate"
-        ],
-        "kind": "iff",
-        "name": "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_np_certificate_equiv",
-        "to": [
-          "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_certificate"
-        ]
-      }
-    ],
-    "packet_sha256": "b60e3c0f0c008f8aacca499a5b3fb7ced82c0612dcde83b2b1eaafc4c051282b"
+    ]
   },
-  "target": "ReadabilityFixedKBipartiteReduction",
-  "spec_file": "ReadabilityFixedKBipartiteReduction/Spec.lean",
-  "blind_spec_file": "ReadabilityFixedKBipartiteReduction/SpecBlind.lean",
-  "sanity_file": "ReadabilityFixedKBipartiteReduction/Sanity.lean",
-  "source_doc": "/work/in/pod/lean/sources/theorem.md",
-  "source_files": 20,
-  "sources_sha256": "440f594f5fa0535499685694787a63f62833bfd75c25f63d504f0a27695c7e68",
-  "per_file_sha256": {
-    "ReadabilityFixedKBipartiteReduction.lean": "ee1e414fd1f55c2bc1306f2daf10c8f0d597244a305835bcc2a0be872225c3dc",
-    "ReadabilityFixedKBipartiteReduction/Basic.lean": "d161766d267464682aa7c4453f6bec9e07160e1d1219f37b35c8e73fc0010f36",
-    "ReadabilityFixedKBipartiteReduction/Blocker.lean": "a0faa60e0e2659ed2a51342596d15021604678e43d7feb546ddac51f8eb69816",
-    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": "189e668864e9a1d0b1d9a16e86dd01dcce5230fbd78deba0d735af127f6be937",
-    "ReadabilityFixedKBipartiteReduction/Defs.lean": "4c11255388012fe9a091e3c1f0b3d3ae1ecc8f55cb365eadd5021a5828657041",
-    "ReadabilityFixedKBipartiteReduction/Digraph.lean": "10e8e262529d422bf33f6606854c4547364f5eff50cec97f7f210cc202e2f599",
-    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": "1c5002c33ec8f2d440234d38645c99ba0a670583b3ebe87fc4caf53d7a7d648f",
-    "ReadabilityFixedKBipartiteReduction/Forest.lean": "7bc9daf396ec3e1a003f7ed627f2daa380288956ca261fb913cac93e499c32e5",
-    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": "a0351bac5612c1c5f26bc1e9eb5bc391cb12763796df8d9b0f898928f81bbc9c",
-    "ReadabilityFixedKBipartiteReduction/Locality.lean": "78c682a1c992dbccc1faf72eb0e3fc15bc938af9d3a9acfd012bd13db8d1a2c4",
-    "ReadabilityFixedKBipartiteReduction/Main.lean": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
-    "ReadabilityFixedKBipartiteReduction/Overlap.lean": "a0cb794dc8ac9525e452a87f234c2d8e6f0d9dec1f3661374722343b6051ecdb",
-    "ReadabilityFixedKBipartiteReduction/Sanity.lean": "5ea93c195ffd27b8a198f25909c69271ac6e5de4ab1990aa749dcac562018045",
-    "ReadabilityFixedKBipartiteReduction/Spec.lean": "e66d604d723fde18f4e45d068ed0982f91d6f877e9c2483d5a77a7721a952091",
-    "ReadabilityFixedKBipartiteReduction/SpecBlind.lean": "37d920e08ddb84ee9dfeaf494a7345c204303977418dbf9f0716ff365d20a47a",
-    "ReadabilityFixedKBipartiteReduction/SpecEquiv.lean": "927ef0df9e91c280d9220c40747d8bcaef7d500c5783dc73eb82e0abdd4857d7",
-    "ReadabilityFixedKBipartiteReduction/SpecEquivHelpers.lean": "087bfaf9d0da00f57400f95d07989919a694a790a4c8bb53c14cd6e7c10686cc",
-    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": "29dc7e33516a2ac55ec9e45ad9ec7cf9ff80543c8216f4ffa093d709239bc976",
-    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": "6737041ab79effac39b026d9bdeddb0c6665142df765d790f238ba7e7b7cc73d",
-    "ReadabilityFixedKBipartiteReduction/Verify.lean": "07a99155a2f0743b3a02e91b6bf08659bf2b4c13454c89aae7ad9193280e056d"
-  },
-  "inputs_sha256": {
-    "ReadabilityFixedKBipartiteReduction/Verify.lean": "07a99155a2f0743b3a02e91b6bf08659bf2b4c13454c89aae7ad9193280e056d",
-    "ReadabilityFixedKBipartiteReduction.lean": "ee1e414fd1f55c2bc1306f2daf10c8f0d597244a305835bcc2a0be872225c3dc",
-    "ReadabilityFixedKBipartiteReduction/Basic.lean": "d161766d267464682aa7c4453f6bec9e07160e1d1219f37b35c8e73fc0010f36",
-    "ReadabilityFixedKBipartiteReduction/Blocker.lean": "a0faa60e0e2659ed2a51342596d15021604678e43d7feb546ddac51f8eb69816",
-    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": "189e668864e9a1d0b1d9a16e86dd01dcce5230fbd78deba0d735af127f6be937",
-    "ReadabilityFixedKBipartiteReduction/Defs.lean": "4c11255388012fe9a091e3c1f0b3d3ae1ecc8f55cb365eadd5021a5828657041",
-    "ReadabilityFixedKBipartiteReduction/Digraph.lean": "10e8e262529d422bf33f6606854c4547364f5eff50cec97f7f210cc202e2f599",
-    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": "1c5002c33ec8f2d440234d38645c99ba0a670583b3ebe87fc4caf53d7a7d648f",
-    "ReadabilityFixedKBipartiteReduction/Forest.lean": "7bc9daf396ec3e1a003f7ed627f2daa380288956ca261fb913cac93e499c32e5",
-    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": "a0351bac5612c1c5f26bc1e9eb5bc391cb12763796df8d9b0f898928f81bbc9c",
-    "ReadabilityFixedKBipartiteReduction/Locality.lean": "78c682a1c992dbccc1faf72eb0e3fc15bc938af9d3a9acfd012bd13db8d1a2c4",
-    "ReadabilityFixedKBipartiteReduction/Main.lean": "e999332d15a09248945dd556895918b8b68c20a6bc57051fec0ae29bb6dd4af9",
-    "ReadabilityFixedKBipartiteReduction/Overlap.lean": "a0cb794dc8ac9525e452a87f234c2d8e6f0d9dec1f3661374722343b6051ecdb",
-    "ReadabilityFixedKBipartiteReduction/Sanity.lean": "5ea93c195ffd27b8a198f25909c69271ac6e5de4ab1990aa749dcac562018045",
-    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": "29dc7e33516a2ac55ec9e45ad9ec7cf9ff80543c8216f4ffa093d709239bc976",
-    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": "6737041ab79effac39b026d9bdeddb0c6665142df765d790f238ba7e7b7cc73d",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "f5f41dc5cb9b2fa99e6dcbaa7a3247dce8e411c5b748a56fab5397a03c57a38f"
-  },
-  "per_file_code_signatures": {
-    "ReadabilityFixedKBipartiteReduction.lean": {
-      "code_sha256": "b731da74fd933e44eb53600a58546bc950c63a8a886781eee8e4fc1f49dde9fd",
-      "code_lines": 15,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Basic.lean": {
-      "code_sha256": "627b8754cee3b7b7fca3a719f145dc0f26a447b26920db7680ccf6ef2ff51c96",
-      "code_lines": 5,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Blocker.lean": {
-      "code_sha256": "7394656e07eaeb318d95e5b0e5f5a62f43131d670b159e474bdb5b03ba5b623a",
-      "code_lines": 1264,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "mod_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          293,
-          false,
-          "mod_doc"
-        ],
-        [
-          293,
-          false,
-          "decl_doc"
-        ],
-        [
-          586,
-          false,
-          "mod_doc"
-        ],
-        [
-          586,
-          false,
-          "decl_doc"
-        ],
-        [
-          635,
-          false,
-          "decl_doc"
-        ],
-        [
-          1097,
-          false,
-          "decl_doc"
-        ],
-        [
-          1105,
-          false,
-          "mod_doc"
-        ],
-        [
-          1105,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Corollaries.lean": {
-      "code_sha256": "d9c004c73826f576125d42d54ba752c3b87aaa5d82a9040f02f69ae55fabc3fd",
-      "code_lines": 155,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Defs.lean": {
-      "code_sha256": "f24b3f41de98c384272dcfed754b456a212739cfdda06b3c3fe1b551c329e1b7",
-      "code_lines": 183,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "mod_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "mod_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "mod_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "mod_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Digraph.lean": {
-      "code_sha256": "1900ee0bb471435b811136e9a63fb8eb1ba76023224abf91819439efa77e0975",
-      "code_lines": 295,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Exhaustion.lean": {
-      "code_sha256": "0c7e7eae1b85f1f6b6c5ff0c62aebfc7fd471ba8bb68a609d96ebc92c83a2626",
-      "code_lines": 139,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Forest.lean": {
-      "code_sha256": "0c5cfa488f83b247f556dff02017ee777c49d38344484435a11208b324173662",
-      "code_lines": 977,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          242,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/LemmaP.lean": {
-      "code_sha256": "85f6b168c17591675805420773a4af4010ec012909100b042ae925d3ea20f1f2",
-      "code_lines": 1030,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          21,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "mod_doc"
-        ],
-        [
-          290,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "mod_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          1013,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Locality.lean": {
-      "code_sha256": "221389247755de134568fc0ba3842f1f41bbf637ad793d5c84ccaef3abf491b1",
-      "code_lines": 287,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          263,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Main.lean": {
-      "code_sha256": "1cc9e8a7c3e5674ac7abf47a5758189b553c33fae07b7313f1e714d5a015a548",
-      "code_lines": 171,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Overlap.lean": {
-      "code_sha256": "d07d8a583e5e74c19d7ac0aa37122f46ffd187da84a09cfd41615aa11b2ba222",
-      "code_lines": 732,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          252,
-          false,
-          "mod_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          327,
-          false,
-          "decl_doc"
-        ],
-        [
-          398,
-          false,
-          "decl_doc"
-        ],
-        [
-          434,
-          false,
-          "decl_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          475,
-          false,
-          "mod_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          544,
-          false,
-          "decl_doc"
-        ],
-        [
-          567,
-          false,
-          "mod_doc"
-        ],
-        [
-          688,
-          false,
-          "decl_doc"
-        ],
-        [
-          703,
-          false,
-          "decl_doc"
-        ],
-        [
-          714,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Sanity.lean": {
-      "code_sha256": "38082e687fcdab61752001e04a40bd258b9307fa85c1d2bfcf781d4087a1e213",
-      "code_lines": 1056,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "mod_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "mod_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          523,
-          false,
-          "mod_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          532,
-          false,
-          "decl_doc"
-        ],
-        [
-          543,
-          false,
-          "decl_doc"
-        ],
-        [
-          555,
-          false,
-          "decl_doc"
-        ],
-        [
-          567,
-          false,
-          "decl_doc"
-        ],
-        [
-          571,
-          false,
-          "decl_doc"
-        ],
-        [
-          575,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ],
-        [
-          641,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          658,
-          false,
-          "decl_doc"
-        ],
-        [
-          664,
-          false,
-          "decl_doc"
-        ],
-        [
-          668,
-          false,
-          "decl_doc"
-        ],
-        [
-          672,
-          false,
-          "decl_doc"
-        ],
-        [
-          676,
-          false,
-          "decl_doc"
-        ],
-        [
-          681,
-          false,
-          "decl_doc"
-        ],
-        [
-          686,
-          false,
-          "decl_doc"
-        ],
-        [
-          692,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          702,
-          false,
-          "decl_doc"
-        ],
-        [
-          708,
-          false,
-          "decl_doc"
-        ],
-        [
-          711,
-          false,
-          "mod_doc"
-        ],
-        [
-          812,
-          false,
-          "decl_doc"
-        ],
-        [
-          937,
-          false,
-          "mod_doc"
-        ],
-        [
-          937,
-          false,
-          "decl_doc"
-        ],
-        [
-          942,
-          false,
-          "decl_doc"
-        ],
-        [
-          944,
-          false,
-          "decl_doc"
-        ],
-        [
-          948,
-          false,
-          "decl_doc"
-        ],
-        [
-          954,
-          false,
-          "decl_doc"
-        ],
-        [
-          977,
-          false,
-          "decl_doc"
-        ],
-        [
-          982,
-          false,
-          "decl_doc"
-        ],
-        [
-          997,
-          false,
-          "decl_doc"
-        ],
-        [
-          1011,
-          false,
-          "decl_doc"
-        ],
-        [
-          1014,
-          false,
-          "decl_doc"
-        ],
-        [
-          1024,
-          false,
-          "decl_doc"
-        ],
-        [
-          1026,
-          false,
-          "decl_doc"
-        ],
-        [
-          1033,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Spec.lean": {
-      "code_sha256": "62f457311979dc4d8d8e0c09268bc969511f3733af715dbb72197450249e020f",
-      "code_lines": 348,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "mod_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "mod_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "mod_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "mod_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "mod_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          305,
-          false,
-          "decl_doc"
-        ],
-        [
-          316,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/SpecBlind.lean": {
-      "code_sha256": "1ba0a0dd0da86859b6a80ce0a7760cc52ed2625006b53a79f4b9b57557eed1a3",
-      "code_lines": 290,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "mod_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "mod_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "mod_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "mod_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "mod_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          211,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ],
-        [
-          261,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/SpecEquiv.lean": {
-      "code_sha256": "614f6ee76dc4fd71036e91def47cb5ffe2b39a2c3b0d2e066d6c7c49dd9efc69",
-      "code_lines": 907,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          316,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "decl_doc"
-        ],
-        [
-          401,
-          false,
-          "decl_doc"
-        ],
-        [
-          557,
-          false,
-          "decl_doc"
-        ],
-        [
-          578,
-          false,
-          "decl_doc"
-        ],
-        [
-          627,
-          false,
-          "decl_doc"
-        ],
-        [
-          661,
-          false,
-          "decl_doc"
-        ],
-        [
-          679,
-          false,
-          "decl_doc"
-        ],
-        [
-          704,
-          false,
-          "decl_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
-        ],
-        [
-          805,
-          false,
-          "decl_doc"
-        ],
-        [
-          819,
-          false,
-          "decl_doc"
-        ],
-        [
-          878,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/SpecEquivHelpers.lean": {
-      "code_sha256": "9da7a5e15e1c1f6948a3125c78ce4a2d27bc2406a7d9a23c3a796c34a1fc7110",
-      "code_lines": 1082,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          120,
-          false,
-          "mod_doc"
-        ],
-        [
-          279,
-          false,
-          "mod_doc"
-        ],
-        [
-          388,
-          false,
-          "mod_doc"
-        ],
-        [
-          808,
-          false,
-          "mod_doc"
-        ],
-        [
-          853,
-          false,
-          "mod_doc"
-        ],
-        [
-          866,
-          false,
-          "decl_doc"
-        ],
-        [
-          933,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/TheoremA.lean": {
-      "code_sha256": "e6b5e16a61a83437b610415b6cc7eba756352ce8bd14bd5bffbdb0aa523ab3e1",
-      "code_lines": 606,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ],
-        [
-          257,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "mod_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ],
-        [
-          598,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/TheoremC.lean": {
-      "code_sha256": "bf2294dc9b7ce786f9ee2aa28cb5ac7818d7f742ad7ed0d3167eb7a59e5631db",
-      "code_lines": 515,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          148,
-          false,
-          "mod_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          474,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ReadabilityFixedKBipartiteReduction/Verify.lean": {
-      "code_sha256": "2d2182a6f84e909e788900529efc563c69b3f5a2bcff3d399617cede562c0935",
-      "code_lines": 304,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
+  "omitted_internal_source_files": 4,
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "f5f41dc5cb9b2fa99e6dcbaa7a3247dce8e411c5b748a56fab5397a03c57a38f",
+      "reader_sha256": "4ea85bd2a687b2208038a690cf895c937a75f55e30aef73f9e1b836e4b96e359",
+      "reason": "manifest-name-sync"
     }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "f5f41dc5cb9b2fa99e6dcbaa7a3247dce8e411c5b748a56fab5397a03c57a38f",
-    "lakefile.toml": "e62ea931127d2fcaf4b1778e8bc4fac6353edfab3b499a6b7020efea4f0b545d"
-  },
-  "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
-  "audit": {
-    "ok": true,
-    "file": "audit.md"
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Spec.lean",
-    "theorems": [
-      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_of_parent",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_bip",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_bip_props",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_c4Free",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_twinFree",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_maxDeg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_labeling_one",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_exact_one",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_exact_zero",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_readLe_one",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_readLe_zero",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_readability",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_digraph_labeling_two",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_zero",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_digraph_labeling_one",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_dreadLe_two",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_not_dreadLe_one",
-      "ReadabilityFixedKBipartiteReduction.Sanity.k2_digraphReadability",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_bip",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_c4Free",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_lab_ok",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_121_satisfiesPR",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_232_not_satisfiesPR",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_112_into2",
-      "ReadabilityFixedKBipartiteReduction.Sanity.p4_112_pr",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_eq_zero_of_parent_none",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_depth",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_depth",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_bip",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_c4Free",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blk21_cases",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blk21_parent_ne_symm",
-      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_parent_edge",
-      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_into2",
-      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_two_partner",
-      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_eq_one_hub",
-      "ReadabilityFixedKBipartiteReduction.Sanity.wBlk21_pr",
-      "ReadabilityFixedKBipartiteReduction.Sanity.readability_eq_zero_iff_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemma1_padding_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemma2_necessity_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemma3_forests_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemma4_locality_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.theoremA_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.propA_prime_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaE_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.corollaryE1_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaG_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaC_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.theoremB_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaP_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.theoremC_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.lemmaD_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.prop6_1_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.sec8_degree_bound_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.c1_reduction_core_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.c1_np_certificate_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_four_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.d1_reduction_core_ge_five_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.d1_np_certificate_nonvacuous",
-      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_whole_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.overlapsBy_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.ov_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.ov_zero_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.ov_self_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.ov_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isBip_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isBip_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isOverlapLabeling_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasExactLabeling_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.readLe_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.readLe_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.readability_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.readability_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.twinFree_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.twinFree_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.c4Free_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.maxDeg_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isWeighting_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.intoK_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.intoK_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.satisfiesPR_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasPRWeighting_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.pairOverlapWeight_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.labelingWeight_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.predAt_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.predAt_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isEdgeOrder_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.stepLabel_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.buildLabeling_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.edgeBefore_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isDescending_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isDescending_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.descLastEdges_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.isRestrictedOrder_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeVert_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeRoot_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeParent_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeDepth_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeGraph_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.exhaustionTreeSize_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasExhaustionTreeCopy_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerVert_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerParent_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerSize_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerWithHost_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasAttachedBlocker_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.attachBlockers_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.extendsBip_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.blockerEdgeWeight_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalPairWeight_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.canonicalBlockerWeight_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.sourceSinkDigraph_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.hasDigraphLabeling_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.dReadLe_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_aff",
-      "ReadabilityFixedKBipartiteReduction.Sanity.digraphReadability_neg",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_strict_pr_not_necessary",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_pad_wrong_side",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_reused_symbols",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_pred_strict",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_walk_bound_k_sharp",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_sizes_caught",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_truncate_65",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_empty_host_lemmaP",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_digraph_no_shift",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_empty_edges",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_lemmaD_pad_wrong_side",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_colour_index_weights",
-      "ReadabilityFixedKBipartiteReduction.Sanity.mutant_c6_pr_weighting"
-    ],
-    "nonvacuous_witnesses": 22,
-    "positive_tests": 85,
-    "negative_tests": 58,
-    "errors": []
-  },
-  "blind_spec": {
-    "ok": true,
-    "blind_spec": "SpecBlind.lean",
-    "spec_equiv": "SpecEquiv.lean",
-    "blind_theorems": [
-      "ReadabilityFixedKBipartiteReductionBlind.readability_eq_zero_iff",
-      "ReadabilityFixedKBipartiteReductionBlind.lemma1_padding",
-      "ReadabilityFixedKBipartiteReductionBlind.lemma2_necessity",
-      "ReadabilityFixedKBipartiteReductionBlind.lemma3_forests",
-      "ReadabilityFixedKBipartiteReductionBlind.lemma4_locality",
-      "ReadabilityFixedKBipartiteReductionBlind.theoremA",
-      "ReadabilityFixedKBipartiteReductionBlind.propositionA'",
-      "ReadabilityFixedKBipartiteReductionBlind.lemmaE",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryE1",
-      "ReadabilityFixedKBipartiteReductionBlind.lemmaG",
-      "ReadabilityFixedKBipartiteReductionBlind.lemmaC",
-      "ReadabilityFixedKBipartiteReductionBlind.theoremB",
-      "ReadabilityFixedKBipartiteReductionBlind.lemmaP",
-      "ReadabilityFixedKBipartiteReductionBlind.theoremC",
-      "ReadabilityFixedKBipartiteReductionBlind.lemmaD",
-      "ReadabilityFixedKBipartiteReductionBlind.proposition6_1",
-      "ReadabilityFixedKBipartiteReductionBlind.section8_degree_bound",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_reduction_core",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryC1_certificate",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_four",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_reduction_core_succ",
-      "ReadabilityFixedKBipartiteReductionBlind.corollaryD1_certificate"
-    ],
-    "equiv_theorems": [
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.readability_eq_zero_iff_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma1_padding_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma2_necessity_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma3_forests_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemma4_locality_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremA_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.propA_prime_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaE_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.corollaryE1_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaG_of_spec",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaC_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremB_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaP_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.theoremC_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.lemmaD_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.prop6_1_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.sec8_degree_bound_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_reduction_core_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.c1_np_certificate_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_four_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_reduction_core_ge_five_equiv",
-      "ReadabilityFixedKBipartiteReduction.SpecEquiv.d1_np_certificate_equiv"
-    ],
-    "errors": []
   }
 }

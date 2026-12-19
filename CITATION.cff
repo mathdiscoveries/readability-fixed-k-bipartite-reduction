@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "High-girth P4-rule characterization and forcing-tree reduction of fixed-k bipartite and digraph readability to k = 3"
+title: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
