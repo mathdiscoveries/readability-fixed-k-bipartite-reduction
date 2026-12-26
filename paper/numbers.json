@@ -1,0 +1,321 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "exh_tree_factorial_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exh_tree_TK_vs_TKplus1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "corollary_E1_exact_iff",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma_G_exact_interface_and_pins",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exhaustive_trees_lemma3_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exhaustive_trees_lemma4_walk_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c6_counterexample_pr_but_unachievable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c30_blocker43_full_string_replay",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c22_blocker43_propAprime_replay",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "truncation_65_counterexample",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma_D_digraph_shift_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma_D_test_graph_lower_bounds",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "B43_size": {
+      "auxiliary": false,
+      "key": "B43_size",
+      "note": "|B_{4,3}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "198",
+      "tex": "198",
+      "word": "one hundred ninety-eight"
+    },
+    "B53_size": {
+      "auxiliary": false,
+      "key": "B53_size",
+      "note": "|B_{5,3}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "1504",
+      "tex": "1504",
+      "word": "one thousand five hundred four"
+    },
+    "B54_size": {
+      "auxiliary": false,
+      "key": "B54_size",
+      "note": "|B_{5,4}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "1307",
+      "tex": "1307",
+      "word": "one thousand three hundred seven"
+    },
+    "B63_size": {
+      "auxiliary": false,
+      "key": "B63_size",
+      "note": "|B_{6,3}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "11291",
+      "tex": "11{,}291",
+      "word": "eleven thousand two hundred ninety-one"
+    },
+    "B64_size": {
+      "auxiliary": false,
+      "key": "B64_size",
+      "note": "|B_{6,4}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "11094",
+      "tex": "11{,}094",
+      "word": "eleven thousand ninety-four"
+    },
+    "B73_size": {
+      "auxiliary": false,
+      "key": "B73_size",
+      "note": "|B_{7,3}| vertices besides host vertex x",
+      "ratio": null,
+      "raw": "93493",
+      "tex": "93{,}493",
+      "word": "ninety-three thousand four hundred ninety-three"
+    },
+    "E1_dp_cases": {
+      "auxiliary": false,
+      "key": "E1_dp_cases",
+      "note": "Exact tree-DP (K,j,m) cases verified for Corollary E1",
+      "ratio": null,
+      "raw": "77",
+      "tex": "77",
+      "word": "seventy-seven"
+    },
+    "T_size_0": {
+      "auxiliary": false,
+      "key": "T_size_0",
+      "note": "|T_0|",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "T_size_1": {
+      "auxiliary": false,
+      "key": "T_size_1",
+      "note": "|T_1|",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "T_size_2": {
+      "auxiliary": false,
+      "key": "T_size_2",
+      "note": "|T_2|",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "T_size_3": {
+      "auxiliary": false,
+      "key": "T_size_3",
+      "note": "|T_3|",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "T_size_4": {
+      "auxiliary": false,
+      "key": "T_size_4",
+      "note": "|T_4|",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "T_size_5": {
+      "auxiliary": false,
+      "key": "T_size_5",
+      "note": "|T_5|",
+      "ratio": null,
+      "raw": "326",
+      "tex": "326",
+      "word": "three hundred twenty-six"
+    },
+    "T_size_6": {
+      "auxiliary": false,
+      "key": "T_size_6",
+      "note": "|T_6|",
+      "ratio": null,
+      "raw": "1957",
+      "tex": "1957",
+      "word": "one thousand nine hundred fifty-seven"
+    },
+    "T_size_7": {
+      "auxiliary": false,
+      "key": "T_size_7",
+      "note": "|T_7|",
+      "ratio": null,
+      "raw": "13700",
+      "tex": "13{,}700",
+      "word": "thirteen thousand seven hundred"
+    },
+    "c22_blocker_edges": {
+      "auxiliary": false,
+      "key": "c22_blocker_edges",
+      "note": "|E(C_22 + B_{4,3})|",
+      "ratio": null,
+      "raw": "4378",
+      "tex": "4378",
+      "word": "four thousand three hundred seventy-eight"
+    },
+    "c22_blocker_verts": {
+      "auxiliary": false,
+      "key": "c22_blocker_verts",
+      "note": "|V(C_22 + B_{4,3})|",
+      "ratio": null,
+      "raw": "4378",
+      "tex": "4378",
+      "word": "four thousand three hundred seventy-eight"
+    },
+    "c30_blocker_edges": {
+      "auxiliary": false,
+      "key": "c30_blocker_edges",
+      "note": "|E(C_30 + B_{4,3})|",
+      "ratio": null,
+      "raw": "5970",
+      "tex": "5970",
+      "word": "five thousand nine hundred seventy"
+    },
+    "c30_blocker_maxdeg": {
+      "auxiliary": false,
+      "key": "c30_blocker_maxdeg",
+      "note": "Delta(C_30 + B_{4,3})",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "c30_blocker_verts": {
+      "auxiliary": false,
+      "key": "c30_blocker_verts",
+      "note": "|V(C_30 + B_{4,3})|",
+      "ratio": null,
+      "raw": "5970",
+      "tex": "5970",
+      "word": "five thousand nine hundred seventy"
+    },
+    "lemmaD_graphs_checked": {
+      "auxiliary": false,
+      "key": "lemmaD_graphs_checked",
+      "note": "Bipartite graphs verified for Lemma D",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "lemmaD_lower_labelings": {
+      "auxiliary": false,
+      "key": "lemmaD_lower_labelings",
+      "note": "Length-0 and length-1 labelings (up to renaming) ruled out for the Lemma D lower bounds",
+      "ratio": null,
+      "raw": "4159",
+      "tex": "4159",
+      "word": "four thousand one hundred fifty-nine"
+    },
+    "lemmaD_ordered_pairs": {
+      "auxiliary": false,
+      "key": "lemmaD_ordered_pairs",
+      "note": "Ordered vertex pairs checked for Lemma D",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "lemmaG_dp_pairs": {
+      "auxiliary": false,
+      "key": "lemmaG_dp_pairs",
+      "note": "Exact (K,k) pairs verified by tree DP for Lemma G",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "lemmaG_dp_pins": {
+      "auxiliary": false,
+      "key": "lemmaG_dp_pins",
+      "note": "Exact spine/leaf forcing pin checks for Lemma G",
+      "ratio": null,
+      "raw": "265",
+      "tex": "265",
+      "word": "two hundred sixty-five"
+    },
+    "p4_b65_verts": {
+      "auxiliary": false,
+      "key": "p4_b65_verts",
+      "note": "|V(P_4 + B_{6,5})|",
+      "ratio": null,
+      "raw": "39156",
+      "tex": "39{,}156",
+      "word": "thirty-nine thousand one hundred fifty-six"
+    },
+    "tree_pr_weightings_exact": {
+      "auxiliary": false,
+      "key": "tree_pr_weightings_exact",
+      "note": "PR weightings realized exactly by Section 3.1",
+      "ratio": null,
+      "raw": "1640",
+      "tex": "1640",
+      "word": "one thousand six hundred forty"
+    },
+    "tree_weightings_checked": {
+      "auxiliary": false,
+      "key": "tree_weightings_checked",
+      "note": "Total weightings over non-isomorphic trees",
+      "ratio": null,
+      "raw": "2945",
+      "tex": "2945",
+      "word": "two thousand nine hundred forty-five"
+    }
+  }
+}
