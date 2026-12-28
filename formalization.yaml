@@ -51,6 +51,64 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition, Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G) <= k. Published/alternate record: https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf."
+  - title: "Readability of digraphs and bipartite graphs"
+    authors:
+      - "Vladan Jovičić"
+    id: "https://arxiv.org/abs/1612.07113"
+    type: paper
+    location: "Final Project Paper, University of Primorska, FAMNIT (July 2016), arXiv:1612.07113"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Records the complexity of computing bipartite and digraph readability as open."
+  - title: "An algorithm that builds a set of strings given its overlap graph"
+    authors:
+      - "Marília D. V. Braga"
+      - "João Meidanis"
+    id: "https://doi.org/10.1007/3-540-45995-2_10"
+    type: paper
+    location: "LATIN 2002: Theoretical Informatics, Lecture Notes in Computer Science, Springer (2002), 52–63"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Existence of an overlap labeling for every finite digraph and the exponential upper bound, as quoted in arXiv:1504.04616 and arXiv:1805.04765."
+  - title: "Labeled Graphs in Life Sciences — Two Important Applications"
+    authors:
+      - "Piotr Formanowicz"
+      - "Marta Kasprzak"
+      - "Piotr Wawrzyniak"
+    id: "https://doi.org/10.1007/978-3-030-76787-7_10"
+    type: paper
+    location: "Graph-Based Modelling in Science, Technology and Art, Springer (2021), 201–217"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Found by the logged search; paywalled, not read. No statement rests on it."
+  - title: "Classification of de Bruijn-based labeled digraphs"
+    authors:
+      - "Marta Kasprzak"
+    id: "https://doi.org/10.1016/j.dam.2016.10.014"
+    type: paper
+    location: "Discrete Applied Mathematics 234 (2018), 86–92"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Found by the logged search; not read. No statement rests on it."
+  - title: "On star and caterpillar arboricity"
+    authors:
+      - "Daniel Gonçalves"
+      - "Pascal Ochem"
+    id: "https://doi.org/10.1016/j.disc.2008.01.041"
+    type: paper
+    location: "Discrete Mathematics 309 (2009), 3694–3702"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Section 4.1 attaches cyclic vertex gadgets for star arboricity; the companion paper contrasts them with the acyclic blocker B_{K,k}."
+  - title: "Structural and Algorithmic Aspects of (Multiple) Interval Graphs"
+    authors:
+      - "Virginia Ardévol Martínez"
+    id: "https://doi.org/10.70675/e6355c4bz172az40e5z90a6ze5635bc0e918"
+    type: paper
+    location: "PhD thesis, Université Paris Dauphine–PSL (2024), tel-04852077"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Page 9 mentions unpublished preliminary work on readability, without statements or proofs."
 
 related_formalizations: []
 
