@@ -22,6 +22,31 @@
       "identifier": "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/3-540-45995-2_10",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2008.01.041",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.70675/e6355c4bz172az40e5z90a6ze5635bc0e918",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-76787-7_10",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2016.10.014",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."

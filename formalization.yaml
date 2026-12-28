@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
-  description: "We prove unconditional theorems on overlap readability r(G) of bipartite graphs and r(D) of overlap digraphs. For every k >= 1 and every bipartite graph G that is a forest or has girth at least 6k + 6 (sharpened to 4k + 6), r(G) <= k if and only if E(G) admits a weighting into {1, ..., k} satisfying Chikhi et al.'s P4-rule, and every such weighting is realized by a length-k labeling. Attaching an exhaustion-tree blocker B_{K,k} (|B_{4,3}| = 198) at every vertex of a nonempty C4-free bipartite graph G preserves bipartiteness, connectedness, and girth, enforces strong twin-freeness and Delta(G') = max(Delta(G) + 1, K + 1), and transfers P4-rule weightings when K >= 2k - 1 or (K, k) = (4, 3), yielding r(G) <= 3 iff r(G + B_{K,3}) <= K for all K >= 4 at girth >= 6K + 6. For nonempty E(G), r(D_G) = r(G) + 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+  description: "We prove unconditional theorems on overlap readability r(G) of bipartite graphs and r(D) of overlap digraphs. For every k >= 1 and every bipartite graph G that is a forest or has girth at least 6k + 6 (sharpened to 4k + 6), r(G) <= k if and only if E(G) admits a weighting into {1, ..., k} satisfying Chikhi et al.'s P4-rule, and every such weighting is realized by a length-k labeling. Attaching an exhaustion-tree blocker B_{K,k} (K > k >= 1, |B_{4,3}| = 198) at every vertex of a nonempty C4-free bipartite graph G preserves bipartiteness, connectedness, and girth, enforces strong twin-freeness and Delta(G') = max(Delta(G) + 1, K + 1), and transfers P4-rule weightings when K >= 2k - 1 or (K, k) = (4, 3), yielding r(G) <= 3 iff r(G + B_{K,3}) <= K for all K >= 4 at girth >= 6K + 6. For nonempty E(G), r(D_G) = r(G) + 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -50,7 +50,16 @@ sources:
     location: "Theoretical Computer Science 806 (2020), 402–415"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition, Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G) <= k. Published/alternate record: https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bipartite readability definition, Theorem 4 of arXiv:1805.04765v1 (polynomial-time decision of r(G) <= 2), exponential general upper bound 2^{Delta+1}-1 / O(2^n), and open status of testing r(G) <= k. Published version: https://doi.org/10.1016/j.tcs.2019.07.022."
+  - title: "Readability of bipartite graphs"
+    authors:
+      - "Martin Milanič"
+    id: "https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf"
+    type: paper
+    location: "IWOCA 2015 Open Problems (16 October 2015), pp. 1–2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Problem sheet that asks for the complexity of testing r(G) <= k for every constant k >= 3."
   - title: "Readability of digraphs and bipartite graphs"
     authors:
       - "Vladan Jovičić"
@@ -70,6 +79,25 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background, not used in the Lean proofs. Existence of an overlap labeling for every finite digraph and the exponential upper bound, as quoted in arXiv:1504.04616 and arXiv:1805.04765."
+  - title: "On star and caterpillar arboricity"
+    authors:
+      - "Daniel Gonçalves"
+      - "Pascal Ochem"
+    id: "https://doi.org/10.1016/j.disc.2008.01.041"
+    type: paper
+    location: "Discrete Mathematics 309 (2009), 3694–3702"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Section 4.1 attaches cyclic vertex gadgets for star arboricity; the companion paper contrasts them with the acyclic blocker B_{K,k}."
+  - title: "Structural and Algorithmic Aspects of (Multiple) Interval Graphs"
+    authors:
+      - "Virginia Ardévol Martínez"
+    id: "https://doi.org/10.70675/e6355c4bz172az40e5z90a6ze5635bc0e918"
+    type: paper
+    location: "PhD thesis, Université Paris Dauphine–PSL (2024), tel-04852077"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not used in the Lean proofs. Page 9 mentions unpublished preliminary work on readability, without statements or proofs."
   - title: "Labeled Graphs in Life Sciences — Two Important Applications"
     authors:
       - "Piotr Formanowicz"
@@ -90,30 +118,11 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Found by the logged search; not read. No statement rests on it."
-  - title: "On star and caterpillar arboricity"
-    authors:
-      - "Daniel Gonçalves"
-      - "Pascal Ochem"
-    id: "https://doi.org/10.1016/j.disc.2008.01.041"
-    type: paper
-    location: "Discrete Mathematics 309 (2009), 3694–3702"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background, not used in the Lean proofs. Section 4.1 attaches cyclic vertex gadgets for star arboricity; the companion paper contrasts them with the acyclic blocker B_{K,k}."
-  - title: "Structural and Algorithmic Aspects of (Multiple) Interval Graphs"
-    authors:
-      - "Virginia Ardévol Martínez"
-    id: "https://doi.org/10.70675/e6355c4bz172az40e5z90a6ze5635bc0e918"
-    type: paper
-    location: "PhD thesis, Université Paris Dauphine–PSL (2024), tel-04852077"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background, not used in the Lean proofs. Page 9 mentions unpublished preliminary work on readability, without statements or proofs."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of 22 compared theorems: Solution.lean and the audited ReadabilityFixedKBipartiteReduction library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders."
+  scope: "Lean 4 + Mathlib formalization of 22 compared theorems: Solution.lean and the audited library imported by ReadabilityFixedKBipartiteReduction.lean contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -123,14 +132,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
