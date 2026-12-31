@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability",
+  "title": "The P4 rule and tree reductions for bipartite readability",
   "description": "Lean 4 + Mathlib formalization (readability-fixed-k-bipartite-reduction; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction",
   "upload_type": "software",
   "access_right": "open",
@@ -47,6 +47,26 @@
       "identifier": "https://doi.org/10.1016/j.dam.2016.10.014",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1504.04616",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1805.04765",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://tomasz-radzik.github.io/IWOCA/problems/Milanic2015.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1612.07113",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."

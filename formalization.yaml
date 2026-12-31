@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
+  name: "The P4 rule and tree reductions for bipartite readability"
   description: "We prove unconditional theorems on overlap readability r(G) of bipartite graphs and r(D) of overlap digraphs. For every k >= 1 and every bipartite graph G that is a forest or has girth at least 6k + 6 (sharpened to 4k + 6), r(G) <= k if and only if E(G) admits a weighting into {1, ..., k} satisfying Chikhi et al.'s P4-rule, and every such weighting is realized by a length-k labeling. Attaching an exhaustion-tree blocker B_{K,k} (K > k >= 1, |B_{4,3}| = 198) at every vertex of a nonempty C4-free bipartite graph G preserves bipartiteness, connectedness, and girth, enforces strong twin-freeness and Delta(G') = max(Delta(G) + 1, K + 1), and transfers P4-rule weightings when K >= 2k - 1 or (K, k) = (4, 3), yielding r(G) <= 3 iff r(G + B_{K,3}) <= K for all K >= 4 at girth >= 6K + 6. For nonempty E(G), r(D_G) = r(G) + 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C62", "05C75", "68Q17"]
 
 sources:
-  - title: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 bipartite readability to larger fixed-k bipartite and digraph readability"
+  - title: "The P4 rule and tree reductions for bipartite readability"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
